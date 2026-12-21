@@ -10,13 +10,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --sky-50:#fff5f7; --sky-100:#ffe8ee; --sky-200:#fbd3df; --sky-300:#f4b4c8; --sky-400:#e989aa; --sky-500:#d45d87;
-  --navy:#75464a; --navy-2:#9a5e6f; --navy-deep:#51383d;
-  --cream:#fff8f1; --cream-2:#fbeee5; --cream-3:#f1ddcf;
-  --ink:#65484b; --muted:#8a6b70; --white:#ffffff;
+  --sky-50:#f1f9ff; --sky-100:#dff1ff; --sky-200:#c4e5fc; --sky-300:#9fd3f8; --sky-400:#6dbbf0; --sky-500:#3f9fe0;
+  --navy:#1f3b73; --navy-2:#2c4f94; --navy-deep:#162c57;
+  --cream:#fff8ec; --cream-2:#fbeed8; --cream-3:#f3e2c4;
+  --ink:#22386a; --muted:#5a6d95; --white:#ffffff;
   --rose:#fbd3df; --rose-d:#a8456b; --mint:#cdeee0; --mint-d:#1f6f52;
   --r:26px; --r-sm:16px;
-  --shadow:0 12px 32px rgba(116,70,74,.13); --shadow-sm:0 6px 16px rgba(116,70,74,.10);
+  --shadow:0 12px 32px rgba(31,59,115,.13); --shadow-sm:0 6px 16px rgba(31,59,115,.10);
   --font-h:'Fredoka','Nunito',system-ui,sans-serif;
   --font-b:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
@@ -134,7 +134,7 @@ section{scroll-margin-top:84px}
 
 /* Animasi teknik */
 .anim{margin:6px 0 24px;background:var(--sky-50);border:3px solid var(--sky-200);border-radius:var(--r);overflow:hidden}
-.anim-stage{background:#ffe8ee;line-height:0;aspect-ratio:5/3}
+.anim-stage{background:#e9f5ff;line-height:0;aspect-ratio:5/3}
 .anim-stage svg{width:100%;height:auto;display:block}
 .anim svg text{font-family:var(--font-h)}
 .anim figcaption{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:12px 16px;font-size:.93rem;color:var(--navy)}
@@ -315,9 +315,9 @@ footer .by strong{color:#fff}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="ball" viewBox="0 0 120 120">
-      <circle cx="60" cy="60" r="52" fill="#f4c2d2" stroke="#75464a" stroke-width="6"/>
-      <path d="M8 60H112M60 8V112" stroke="#75464a" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M22 20C48 42 48 78 22 100M98 20C72 42 72 78 98 100" stroke="#75464a" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="60" cy="60" r="52" fill="#bfe3fb" stroke="#1f3b73" stroke-width="6"/>
+      <path d="M8 60H112M60 8V112" stroke="#1f3b73" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M22 20C48 42 48 78 22 100M98 20C72 42 72 78 98 100" stroke="#1f3b73" stroke-width="5" fill="none" stroke-linecap="round"/>
     </symbol>
   </defs>
 </svg>
@@ -563,7 +563,7 @@ footer .by strong{color:#fff}
 /* ===== Ilustrasi animasi teknik (SVG + SMIL) ===== */
 var ANIM=(function(){
 var SNAP=-1,TS=0;
-var NAVY='#75464a',SKYD='#d45d87',SKYM='#e989aa',SKY='#f4b4c8',CREAM='#fff8f1',PINK='#f8c1d3',FY=210;
+var NAVY='#1f3b73',SKYD='#3f9fe0',SKYM='#6dbbf0',SKY='#9fd3f8',CREAM='#fff8ec',PINK='#f8c1d3',FY=210;
 function n1(n){return Math.round(n*10)/10}
 function V(v){return v[SNAP>=0?Math.min(SNAP,v.length-1):0]}
 function A(attr,vals,kt,dur,type){
@@ -662,9 +662,9 @@ function pill(t,a,b,dur,x,y){
 function scene(label,body,phases,dur,o){
   o=o||{};
   var s='<svg class="anim-svg" viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+label+'">';
-  s+='<rect width="400" height="240" fill="#ffe8ee"/>';
+  s+='<rect width="400" height="240" fill="#e9f5ff"/>';
   s+='<g fill="#fff" opacity=".9"><ellipse cx="300" cy="30" rx="30" ry="9"/><ellipse cx="322" cy="24" rx="18" ry="9"/><ellipse cx="40" cy="62" rx="24" ry="7"/><ellipse cx="58" cy="57" rx="14" ry="7"/></g>';
-  if(!o.noFloor)s+='<rect y="210" width="400" height="30" fill="#fbeee5"/><path d="M0 210H400" stroke="'+NAVY+'" stroke-width="3"/>';
+  if(!o.noFloor)s+='<rect y="210" width="400" height="30" fill="#fbeed8"/><path d="M0 210H400" stroke="'+NAVY+'" stroke-width="3"/>';
   s+=body;
   phases.forEach(function(p){var w=Math.round(p[0].length*7.6+26);s+=pill(p[0],p[1],p[2],dur,o.right?400-w-12:12,12)});
   return s+'</svg>';
@@ -712,7 +712,7 @@ function passScene(kind){
   }
   return build(function(){
     var pa=figure(P,KP,D,{shirt:SKY});
-    var rp=[r0,r0,r0,r0,r4,r5,r0],rc=figure(rp,KP,D,{shirt:'#f1ddcf'});
+    var rp=[r0,r0,r0,r0,r4,r5,r0],rc=figure(rp,KP,D,{shirt:'#f3e2c4'});
     var body=extra+pa.svg+'<g transform="translate(400 0) scale(-1 1)">'+rc.svg+'</g>'+ball(B,pa.js,KP,D,[.9,.93]);
     return scene('Animasi '+kind+' pass',body,lab,D);
   },KP);
