@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basketball Skill Lab - Belajar Bola Basket dari Dasar</title>
+<meta name="description" content="Website pembelajaran bola basket untuk pemula: passing, dribbling, shooting (BEEF), lay-up, pivot dan footwork, lengkap dengan latihan, kuis, dan refleksi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky-50:#f1f9ff; --sky-100:#dff1ff; --sky-200:#c4e5fc; --sky-300:#9fd3f8; --sky-400:#6dbbf0; --sky-500:#3f9fe0;
+  --navy:#1f3b73; --navy-2:#2c4f94; --navy-deep:#162c57;
+  --cream:#fff8ec; --cream-2:#fbeed8; --cream-3:#f3e2c4;
+  --ink:#22386a; --muted:#5a6d95; --white:#ffffff;
+  --rose:#fbd3df; --rose-d:#a8456b; --mint:#cdeee0; --mint-d:#1f6f52;
+  --r:26px; --r-sm:16px;
+  --shadow:0 12px 32px rgba(31,59,115,.13); --shadow-sm:0 6px 16px rgba(31,59,115,.10);
+  --font-h:'Fredoka','Nunito',system-ui,sans-serif;
+  --font-b:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font-b);color:var(--ink);line-height:1.7;font-size:16.5px;
+  background:
+    radial-gradient(circle at 8% 0%,var(--sky-100) 0,transparent 32%),
+    radial-gradient(circle at 100% 40%,var(--sky-50) 0,transparent 30%),
+    var(--cream);
+  overflow-x:hidden;
+}
+img,svg{max-width:100%}
+a{color:var(--navy-2)}
+h1,h2,h3,h4{font-family:var(--font-h);line-height:1.25;color:var(--navy)}
+.container{width:min(1120px,92%);margin:0 auto}
+section{scroll-margin-top:84px}
+.section{padding:84px 0}
+.band-sky{background:linear-gradient(180deg,var(--sky-100),var(--sky-50))}
+.band-navy{background:linear-gradient(160deg,var(--navy-deep),var(--navy-2));color:#fff}
+.band-navy h2,.band-navy h3{color:#fff}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--sky-500);outline-offset:3px;border-radius:10px}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,248,236,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:2px solid var(--sky-200);border-radius:0 0 24px 24px;box-shadow:0 6px 18px rgba(31,59,115,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-h);font-weight:700;font-size:1.2rem;color:var(--navy)}
+.brand svg{width:36px;height:36px;flex:none}
+#menu{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+#menu a{text-decoration:none;color:var(--navy);font-weight:700;font-size:.92rem;padding:7px 13px;border-radius:999px;transition:.2s}
+#menu a:hover,#menu a.active{background:var(--navy);color:#fff}
+.menu-btn{display:none;background:var(--navy);color:#fff;border:0;border-radius:14px;width:44px;height:44px;font-size:1.3rem;cursor:pointer}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(165deg,var(--sky-300) 0%,var(--sky-200) 45%,var(--cream) 100%);border-radius:0 0 56px 56px;padding:70px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;position:relative;z-index:2}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{background:rgba(255,255,255,.75);color:var(--navy);font-weight:800;font-size:.82rem;padding:6px 14px;border-radius:999px;border:2px solid #fff}
+.hero h1{font-size:clamp(2.2rem,5.6vw,3.9rem);color:var(--navy-deep);letter-spacing:-.5px}
+.hero h1 span{display:block;font-size:.52em;font-weight:600;color:var(--navy-2);margin-top:6px;letter-spacing:0}
+.hero p.lead{margin:18px 0 26px;font-size:1.1rem;max-width:560px;color:var(--navy)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-h);font-weight:600;font-size:1.05rem;padding:13px 28px;border-radius:999px;border:3px solid var(--navy);cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;box-shadow:0 5px 0 var(--navy-deep)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy-deep)}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-soft{background:#fff;color:var(--navy)}
+.btn-small{font-size:.92rem;padding:8px 18px;box-shadow:0 3px 0 var(--navy-deep)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.hero-art{position:relative;display:grid;place-items:center;min-height:280px}
+.ball-wrap{width:min(300px,70vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,var(--sky-100) 60%,var(--sky-200));display:grid;place-items:center;box-shadow:0 18px 40px rgba(31,59,115,.2),inset 0 -10px 24px rgba(63,159,224,.25);animation:bob 4s ease-in-out infinite}
+.ball-wrap svg{width:78%}
+.cloud{position:absolute;background:#fff;border-radius:999px;opacity:.9;animation:drift 9s ease-in-out infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud.c1{width:90px;height:30px;top:6%;left:2%}
+.cloud.c1::before{width:42px;height:42px;top:-20px;left:12px}.cloud.c1::after{width:30px;height:30px;top:-12px;left:46px}
+.cloud.c2{width:70px;height:24px;bottom:10%;right:0;animation-delay:-4s}
+.cloud.c2::before{width:32px;height:32px;top:-16px;left:10px}.cloud.c2::after{width:24px;height:24px;top:-10px;left:36px}
+.sparkle{position:absolute;color:var(--navy-2);font-size:1.6rem;animation:twinkle 2.4s ease-in-out infinite}
+.sparkle.s1{top:12%;right:14%}.sparkle.s2{bottom:18%;left:10%;animation-delay:-1s;font-size:1.1rem}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(18px)}}
+@keyframes twinkle{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+.identity{position:relative;z-index:2;margin:46px auto -52px;background:#fff;border:3px solid var(--sky-200);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px 22px}
+.identity div small{display:block;color:var(--muted);font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em}
+.identity div strong{color:var(--navy);font-size:1rem}
+.identity-wrap{padding-bottom:0}
+.after-hero{height:52px}
+
+/* Section heading */
+.sec-head{text-align:center;max-width:680px;margin:0 auto 42px}
+.pill{display:inline-block;background:var(--navy);color:#fff;font-weight:800;font-size:.8rem;letter-spacing:.06em;padding:5px 16px;border-radius:999px;margin-bottom:12px}
+.band-navy .pill{background:var(--sky-300);color:var(--navy-deep)}
+.sec-head h2{font-size:clamp(1.7rem,4vw,2.5rem)}
+.sec-head p{color:var(--muted);margin-top:10px}
+.band-navy .sec-head p{color:var(--sky-200)}
+
+/* Cards */
+.card{background:#fff;border:3px solid var(--sky-200);border-radius:var(--r);padding:24px;box-shadow:var(--shadow-sm)}
+.grid{display:grid;gap:20px}
+.grid-obj{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.obj .num{width:46px;height:46px;border-radius:50%;background:var(--sky-200);color:var(--navy);display:grid;place-items:center;font-family:var(--font-h);font-weight:700;font-size:1.2rem;margin-bottom:12px;border:3px solid #fff;box-shadow:0 0 0 3px var(--sky-300)}
+.obj h3{font-size:1.15rem;margin-bottom:6px}
+.obj .chip{display:inline-block;margin-top:12px;background:var(--cream-2);color:var(--navy);font-weight:800;font-size:.82rem;padding:5px 12px;border-radius:12px}
+
+/* Materi tabs */
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 14px;margin-bottom:10px;scrollbar-width:thin}
+.tab{flex:none;font-family:var(--font-h);font-weight:600;font-size:1rem;background:#fff;color:var(--navy);border:3px solid var(--sky-200);border-radius:999px;padding:10px 22px;cursor:pointer;transition:.2s;white-space:nowrap}
+.tab:hover{border-color:var(--sky-400)}
+.tab.active{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 5px 0 var(--navy-deep)}
+.panel{display:none;animation:fade .35s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel-intro{background:var(--sky-100);border-radius:var(--r-sm);padding:16px 20px;margin-bottom:20px;border-left:6px solid var(--sky-400)}
+.topic{background:#fff;border:3px solid var(--sky-200);border-radius:var(--r);padding:26px;margin-bottom:22px;box-shadow:var(--shadow-sm)}
+.topic h3{font-size:1.4rem;margin-bottom:6px}
+.topic-desc{color:var(--muted);margin-bottom:18px}
+.two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
+.col h4{font-size:1.08rem;margin-bottom:12px}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:4px 0 12px 48px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--font-h);font-weight:600}
+.err-col{background:var(--cream);border-radius:var(--r-sm);padding:18px}
+.errors{list-style:none}
+.errors li{position:relative;padding:3px 0 10px 28px}
+.errors li::before{content:"✖";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--rose);color:var(--rose-d);font-size:.7rem;display:grid;place-items:center;font-weight:800}
+.tip{background:var(--sky-100);border-radius:14px;padding:12px 14px;font-size:.95rem;margin-top:6px}
+.beef{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:6px 0 24px}
+.beef-card{background:linear-gradient(160deg,var(--sky-100),var(--sky-200));border-radius:var(--r-sm);padding:18px;text-align:center;border:3px solid #fff;box-shadow:var(--shadow-sm)}
+.beef-letter{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 8px;background:var(--navy);color:#fff;border-radius:20px;font-family:var(--font-h);font-size:2rem;font-weight:700;transform:rotate(-4deg)}
+.beef-card h4{font-size:1.05rem;margin-bottom:4px}
+.beef-card p{font-size:.92rem;color:var(--navy)}
+
+/* Animasi teknik */
+.anim{margin:6px 0 24px;background:var(--sky-50);border:3px solid var(--sky-200);border-radius:var(--r);overflow:hidden}
+.anim-stage{background:#e9f5ff;line-height:0;aspect-ratio:5/3}
+.anim-stage svg{width:100%;height:auto;display:block}
+.anim svg text{font-family:var(--font-h)}
+.anim figcaption{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:12px 16px;font-size:.93rem;color:var(--navy)}
+.anim-ctl{display:flex;gap:8px;flex:none}
+.anim-ctl button{font-family:var(--font-h);font-weight:600;font-size:.88rem;background:#fff;color:var(--navy);border:3px solid var(--navy);border-radius:999px;padding:5px 16px;cursor:pointer;box-shadow:0 3px 0 var(--navy-deep);transition:transform .15s}
+.anim-ctl button:hover{transform:translateY(-1px)}
+.anim-ctl button:active{transform:translateY(2px);box-shadow:none}
+
+/* Video */
+.video-grid{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.video-card h3{font-size:1.12rem;margin-bottom:12px}
+.video-frame{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--sky-100),var(--cream-2));border-radius:var(--r-sm);overflow:hidden;display:grid;place-items:center;text-align:center;color:var(--muted);font-weight:700;padding:14px;margin-bottom:14px;border:3px dashed var(--sky-300)}
+.video-frame.filled{border-style:solid;padding:0;background:var(--navy-deep)}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-input{display:flex;gap:8px;flex-wrap:wrap}
+.video-input input{flex:1 1 180px;min-width:0;font:inherit;padding:11px 16px;border-radius:999px;border:3px solid var(--sky-200);background:var(--sky-50);color:var(--ink)}
+.video-input input:focus{outline:none;border-color:var(--sky-500);background:#fff}
+.hint{font-size:.88rem;color:var(--muted);margin-top:8px;min-height:1.3em}
+.hint.error{color:var(--rose-d);font-weight:700}
+.note-box{background:#fff;border:3px dashed var(--sky-300);border-radius:var(--r-sm);padding:14px 20px;max-width:760px;margin:0 auto 30px;text-align:center;color:var(--muted)}
+
+/* Latihan */
+.grid-latihan{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.lat-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.lat-no{flex:none;width:52px;height:52px;border-radius:18px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--font-h);font-size:1.5rem;font-weight:700;transform:rotate(-5deg)}
+.lat-head h3{font-size:1.2rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.meta span{background:var(--sky-100);color:var(--navy);font-weight:800;font-size:.82rem;padding:4px 12px;border-radius:999px}
+.lat-body h4{font-size:.98rem;margin:12px 0 6px}
+.lat-body ul{padding-left:20px}
+.lat-body li{margin-bottom:4px}
+.target{background:var(--mint);color:var(--mint-d);border-radius:14px;padding:10px 14px;font-weight:700;margin-top:12px}
+.timer{background:var(--sky-50);border:3px solid var(--sky-200);border-radius:var(--r-sm);padding:14px;text-align:center;margin-top:14px}
+.timer-display{font-family:var(--font-h);font-size:2.6rem;font-weight:700;color:var(--navy);line-height:1.1}
+.timer-now{font-weight:700;color:var(--navy-2);min-height:1.6em;margin:4px 0 10px}
+.timer .btn{margin:3px}
+
+/* Pemanasan */
+.grid-safe{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.safe-card h3{font-size:1.2rem;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.safe-card .ico{width:44px;height:44px;border-radius:16px;background:var(--sky-200);display:grid;place-items:center;font-size:1.3rem}
+.safe-card ul{list-style:none}
+.safe-card li{position:relative;padding:4px 0 6px 28px}
+.safe-card li::before{content:"♡";position:absolute;left:0;color:var(--sky-500);font-weight:800}
+.safe-card li b{color:var(--navy)}
+
+/* Kuis */
+.quiz-wrap{max-width:820px;margin:0 auto}
+.q-progress{position:sticky;top:76px;z-index:5;background:rgba(255,255,255,.95);color:var(--navy);border-radius:999px;padding:8px 18px;margin-bottom:18px;font-weight:800;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow-sm)}
+.bar{flex:1;height:12px;border-radius:99px;background:var(--sky-100);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky-400),var(--navy-2));border-radius:99px;transition:width .3s}
+.question{background:var(--cream);color:var(--ink);border-radius:var(--r);padding:22px;margin-bottom:16px;border:3px solid transparent}
+.question.missing{border-color:var(--rose-d)}
+.question h3{font-size:1.06rem;color:var(--navy);margin-bottom:12px;display:flex;gap:12px}
+.question h3 .qn{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:.95rem}
+.opt{display:flex;align-items:flex-start;gap:12px;background:#fff;border:3px solid var(--sky-200);border-radius:16px;padding:11px 14px;margin-bottom:8px;cursor:pointer;transition:.15s}
+.opt:hover{border-color:var(--sky-400)}
+.opt input{margin-top:5px;accent-color:var(--navy);width:18px;height:18px;flex:none}
+.opt.chosen{border-color:var(--navy);background:var(--sky-50)}
+.opt.correct{border-color:var(--mint-d);background:var(--mint)}
+.opt.wrong{border-color:var(--rose-d);background:var(--rose)}
+.explain{display:none;margin-top:10px;background:var(--sky-100);border-radius:14px;padding:12px 14px;font-size:.95rem}
+.explain.show{display:block}
+.quiz-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+.quiz-msg{text-align:center;margin-top:14px;font-weight:700;color:var(--rose);min-height:1.5em}
+.score-card{display:none;background:#fff;color:var(--navy);border-radius:var(--r);padding:28px;text-align:center;margin-top:22px;box-shadow:var(--shadow)}
+.score-card.show{display:block;animation:fade .4s}
+.score-num{font-family:var(--font-h);font-size:3.6rem;font-weight:700;color:var(--navy);line-height:1}
+.score-num small{font-size:1.2rem;color:var(--muted)}
+.score-card p{margin-top:8px}
+
+/* Checklist */
+.check-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.check-group{margin-bottom:16px}
+.check-group h4{font-size:1rem;margin-bottom:8px;color:var(--navy-2)}
+.check-item{display:flex;align-items:flex-start;gap:12px;padding:10px 14px;background:var(--sky-50);border-radius:14px;margin-bottom:8px;cursor:pointer;transition:.15s}
+.check-item:hover{background:var(--sky-100)}
+.check-item input{margin-top:5px;accent-color:var(--navy);width:19px;height:19px;flex:none}
+.check-item input:checked+span{text-decoration:line-through;color:var(--muted)}
+.progress-box{background:var(--navy);color:#fff;border-radius:var(--r-sm);padding:16px 18px;margin-bottom:18px}
+.progress-box .bar{background:rgba(255,255,255,.25);margin-top:8px}
+.progress-box .bar>i{background:linear-gradient(90deg,var(--sky-300),#fff)}
+form label{display:block;font-weight:800;color:var(--navy);margin:14px 0 6px}
+form input[type=text],form textarea{width:100%;font:inherit;padding:12px 16px;border-radius:16px;border:3px solid var(--sky-200);background:var(--sky-50);color:var(--ink);resize:vertical}
+form input[type=text]:focus,form textarea:focus{outline:none;border-color:var(--sky-500);background:#fff}
+.rating{display:flex;gap:8px;flex-wrap:wrap}
+.rating label{margin:0;cursor:pointer}
+.rating input{position:absolute;opacity:0}
+.rating span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:3px solid var(--sky-200);background:var(--sky-50);font-family:var(--font-h);font-weight:600;transition:.15s}
+.rating input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy)}
+.rating input:focus-visible+span{outline:3px solid var(--sky-500);outline-offset:2px}
+.rating-lbl{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);max-width:290px;margin-top:4px}
+.form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.result{display:none;margin-top:20px;background:var(--cream);border:3px dashed var(--sky-300);border-radius:var(--r-sm);padding:18px}
+.result.show{display:block}
+.result h4{margin-bottom:8px}
+.result dt{font-weight:800;color:var(--navy);margin-top:10px}
+.result dd{white-space:pre-wrap}
+
+/* Pustaka */
+.refs{max-width:820px;margin:0 auto;list-style:none;counter-reset:r}
+.refs li{counter-increment:r;position:relative;background:#fff;border:3px solid var(--sky-200);border-radius:var(--r-sm);padding:14px 18px 14px 62px;margin-bottom:12px;padding-left:62px;text-indent:0}
+.refs li::before{content:counter(r);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--sky-200);color:var(--navy);display:grid;place-items:center;font-family:var(--font-h);font-weight:700}
+.refs-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:14px}
+
+/* Footer */
+footer{background:var(--navy-deep);color:var(--sky-100);border-radius:48px 48px 0 0;padding:46px 0 30px;text-align:center}
+footer h3{color:#fff;font-size:1.4rem;margin-bottom:6px}
+footer p{max-width:680px;margin:6px auto}
+footer .by{margin-top:18px;padding-top:18px;border-top:2px dashed rgba(255,255,255,.25);font-size:.95rem}
+footer .by strong{color:#fff}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;width:48px;height:48px;border-radius:50%;border:3px solid #fff;background:var(--navy);color:#fff;font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s}
+.to-top.show{opacity:1;pointer-events:auto}
+
+/* Responsive */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero p.lead{margin-left:auto;margin-right:auto}
+  .badge-row,.btn-row{justify-content:center}
+  .hero-art{min-height:240px;order:-1}
+  .two-col,.check-layout{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .menu-btn{display:block}
+  #menu{display:none;position:absolute;left:4%;right:4%;top:100%;margin-top:8px;flex-direction:column;background:var(--cream);border:3px solid var(--sky-200);border-radius:22px;padding:10px;box-shadow:var(--shadow)}
+  #menu.open{display:flex}
+  #menu a{padding:11px 16px}
+  .nav{position:relative}
+}
+@media(max-width:520px){
+  body{font-size:16px}
+  .section{padding:62px 0}
+  .hero{padding-top:44px;border-radius:0 0 36px 36px}
+  .topic,.card{padding:18px}
+  .video-grid{grid-template-columns:1fr}
+  .grid-latihan{grid-template-columns:1fr}
+  .q-progress{top:70px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+@media print{
+  .site-header,.to-top,.menu-btn,.btn,.video-input{display:none!important}
+  .reveal{opacity:1;transform:none}
+  .panel{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="#beranda" aria-label="Basketball Skill Lab - beranda">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ball"/></svg>
+      Skill Lab
+    </a>
+    <button class="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav id="menu" aria-label="Navigasi utama">
+      <a href="#tujuan">Tujuan</a>
+      <a href="#materi">Materi</a>
+      <a href="#video">Video</a>
+      <a href="#latihan">Latihan</a>
+      <a href="#pemanasan">Pemanasan</a>
+      <a href="#kuis">Kuis</a>
+      <a href="#checklist">Checklist</a>
+      <a href="#pustaka">Pustaka</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Definisi bola basket (biru) yang dipakai ulang -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ball" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="52" fill="#bfe3fb" stroke="#1f3b73" stroke-width="6"/>
+      <path d="M8 60H112M60 8V112" stroke="#1f3b73" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M22 20C48 42 48 78 22 100M98 20C72 42 72 78 98 100" stroke="#1f3b73" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main>
+<!-- 1. HERO -->
+<section id="beranda" class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="badge-row">
+        <span class="badge">💙 Untuk Pemula</span>
+        <span class="badge">Mahasiswa &amp; Siswa SMP-SMA</span>
+        <span class="badge">Pembelajaran Bola Basket</span>
+      </div>
+      <h1>Basketball Skill Lab <span>Belajar Bola Basket dari Dasar</span></h1>
+      <p class="lead">Pelajari passing, dribbling, shooting dengan rumus BEEF, lay-up, serta pivot dan footwork secara bertahap. Setiap materi dilengkapi langkah-langkah, kesalahan umum, latihan, dan kuis evaluasi.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#tujuan">Mulai Belajar ✨</a>
+        <a class="btn btn-soft" href="#kuis">Langsung ke Kuis</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <span class="cloud c1"></span><span class="cloud c2"></span>
+      <span class="sparkle s1">✦</span><span class="sparkle s2">✦</span>
+      <div class="ball-wrap"><svg viewBox="0 0 120 120"><use href="#ball"/></svg></div>
+    </div>
+  </div>
+  <div class="container identity-wrap">
+    <div class="identity" aria-label="Identitas pembuat">
+      <div><small>Dibuat oleh</small><strong>Nayla Assiffa Sopyani</strong></div>
+      <div><small>NIM</small><strong>24521051</strong></div>
+      <div><small>Kelas</small><strong>3D PJKR</strong></div>
+      <div><small>Dosen Pengampu</small><strong>DR. Yopi Meirijal, M.Pd</strong></div>
+      <div><small>Mata Kuliah</small><strong>Pembelajaran Bola Basket</strong></div>
+      <div><small>Program Studi</small><strong>PJKR - TA 2026/2027</strong></div>
+    </div>
+  </div>
+</section>
+<div class="after-hero"></div>
+
+<!-- 2. TUJUAN -->
+<section id="tujuan" class="section">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="pill">01 · TUJUAN</span>
+      <h2>Tujuan Pembelajaran</h2>
+      <p>Setelah mempelajari seluruh materi dan berlatih, peserta diharapkan mencapai tujuan terukur berikut.</p>
+    </div>
+    <div class="grid grid-obj" id="objectives"></div>
+  </div>
+</section>
+
+<!-- 3. MATERI -->
+<section id="materi" class="section band-sky">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="pill">02 · MATERI</span>
+      <h2>Materi Teknik Dasar</h2>
+      <p>Pilih topik di bawah ini. Tonton animasi gerakannya, pelajari langkah-langkahnya secara berurutan, lalu periksa kesalahan umum agar gerakanmu semakin tepat.</p>
+    </div>
+    <div class="tabs reveal" id="materiTabs" role="tablist" aria-label="Pilihan materi"></div>
+    <div id="materiPanels" class="reveal"></div>
+  </div>
+</section>
+
+<!-- 4. VIDEO -->
+<section id="video" class="section">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="pill">03 · VIDEO</span>
+      <h2>Video Demonstrasi</h2>
+      <p>Tempel tautan YouTube pada kolom yang tersedia untuk menampilkan video demonstrasi setiap teknik.</p>
+    </div>
+    <div class="note-box reveal">
+      💙 Format tautan yang didukung: <strong>youtube.com/watch?v=...</strong>, <strong>youtu.be/...</strong>, <strong>youtube.com/shorts/...</strong>, atau <strong>youtube.com/embed/...</strong>. Tautan tersimpan otomatis di peramban ini.
+    </div>
+    <div class="grid video-grid" id="videoGrid"></div>
+  </div>
+</section>
+
+<!-- 5. LATIHAN -->
+<section id="latihan" class="section band-sky">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="pill">04 · LATIHAN</span>
+      <h2>Aktivitas Latihan</h2>
+      <p>Empat aktivitas berikut disusun dari yang paling sederhana. Lakukan pemanasan terlebih dahulu (lihat bagian <a href="#pemanasan">Pemanasan &amp; Keselamatan</a>).</p>
+    </div>
+    <div class="grid grid-latihan" id="latihanGrid"></div>
+  </div>
+</section>
+
+<!-- 6. PEMANASAN -->
+<section id="pemanasan" class="section">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="pill">05 · KESELAMATAN</span>
+      <h2>Pemanasan &amp; Keselamatan</h2>
+      <p>Tubuh yang siap dan lingkungan yang aman membuat latihan lebih nyaman serta mengurangi risiko cedera.</p>
+    </div>
+    <div class="grid grid-safe">
+      <article class="card safe-card reveal">
+        <h3><span class="ico">🏃‍♀️</span> Pemanasan (±10 menit)</h3>
+        <ul>
+          <li><b>Jogging ringan (3 menit)</b> mengelilingi lapangan untuk menaikkan denyut jantung.</li>
+          <li><b>Peregangan dinamis (4 menit):</b> putar lengan, ayun tungkai depan-belakang, lutut tinggi, tendangan tumit ke bokong, dan putar pinggul.</li>
+          <li><b>Mobilitas pergelangan tangan &amp; jari (1 menit):</b> putar pergelangan, regangkan jari-jari, dan kepalkan lalu buka.</li>
+          <li><b>Pemanasan dengan bola (2 menit):</b> putar bola di pinggang, kepala, dan sela kaki; dribble pelan di tempat.</li>
+        </ul>
+      </article>
+      <article class="card safe-card reveal">
+        <h3><span class="ico">🧘‍♀️</span> Pendinginan (±5 menit)</h3>
+        <ul>
+          <li><b>Jalan santai</b> selama 2 menit sampai napas kembali stabil.</li>
+          <li><b>Peregangan statis</b> pada betis, paha depan, paha belakang, bahu, dan lengan; tahan 15-20 detik tiap sisi.</li>
+          <li><b>Minum air putih</b> secukupnya setelah latihan.</li>
+          <li><b>Catat perasaan tubuh:</b> bila ada nyeri yang menetap, istirahat dan konsultasikan pada pengajar.</li>
+        </ul>
+      </article>
+      <article class="card safe-card reveal">
+        <h3><span class="ico">🛡️</span> Aturan Keselamatan</h3>
+        <ul>
+          <li>Kenakan <b>sepatu olahraga</b> yang pas dengan sol tidak licin.</li>
+          <li>Pastikan <b>kuku pendek</b>; lepas jam tangan, cincin, kalung, dan gelang.</li>
+          <li>Periksa <b>lantai lapangan</b>: bebas dari air, debu licin, dan benda asing.</li>
+          <li>Jaga <b>jarak aman</b> antarpasangan (minimal 2 meter) saat latihan menyebar.</li>
+          <li>Hentikan latihan jika merasa pusing, nyeri sendi, atau sesak, lalu beri tahu pengajar.</li>
+          <li>Bawa <b>air minum</b> dan beristirahat saat merasa lelah.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 7. KUIS -->
+<section id="kuis" class="section band-navy">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="pill">06 · EVALUASI</span>
+      <h2>Kuis Evaluasi</h2>
+      <p>Jawab 10 soal pilihan ganda berikut, kemudian tekan tombol <strong>Cek Skor</strong> untuk melihat nilai dan pembahasan.</p>
+    </div>
+    <div class="quiz-wrap">
+      <div class="q-progress" aria-live="polite"><span id="qCount">0/10 terjawab</span><div class="bar"><i id="qBar"></i></div></div>
+      <form id="quizForm" novalidate></form>
+      <div class="quiz-msg" id="quizMsg" role="alert"></div>
+      <div class="quiz-actions">
+        <button class="btn btn-soft" type="button" id="btnCheck">Cek Skor ✅</button>
+        <button class="btn btn-primary" type="button" id="btnReset" style="background:var(--sky-400);color:var(--navy-deep);border-color:#fff;box-shadow:0 5px 0 rgba(255,255,255,.35)">Ulangi Kuis ↺</button>
+      </div>
+      <div class="score-card" id="scoreCard" aria-live="polite">
+        <div class="score-num"><span id="scoreNum">0</span><small> / 100</small></div>
+        <p><strong id="scoreRight">0</strong> dari 10 soal dijawab benar.</p>
+        <p id="scoreText"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CHECKLIST + REFLEKSI -->
+<section id="checklist" class="section">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="pill">07 · REFLEKSI</span>
+      <h2>Checklist Keterampilan &amp; Form Refleksi</h2>
+      <p>Centang keterampilan yang sudah kamu kuasai, lalu tuliskan refleksi pembelajaranmu.</p>
+    </div>
+    <div class="check-layout">
+      <div class="card reveal">
+        <h3 style="margin-bottom:14px">✅ Checklist Keterampilan</h3>
+        <div class="progress-box">
+          <div id="chkText" style="font-weight:800">0 dari 0 keterampilan tercapai</div>
+          <div class="bar"><i id="chkBar"></i></div>
+        </div>
+        <div id="checklistBox"></div>
+        <button class="btn btn-soft btn-small" type="button" id="chkReset">Hapus Centang</button>
+      </div>
+      <div class="card reveal">
+        <h3 style="margin-bottom:6px">📝 Form Refleksi</h3>
+        <form id="refForm" novalidate>
+          <label for="rNama">Nama</label>
+          <input type="text" id="rNama" autocomplete="name" placeholder="Tuliskan namamu">
+          <label for="rKelas">Kelas / Asal Sekolah</label>
+          <input type="text" id="rKelas" placeholder="Contoh: 3D PJKR / SMP Negeri 1">
+          <label for="rBaru">Hal baru yang saya pelajari</label>
+          <textarea id="rBaru" rows="3" placeholder="Teknik atau pengetahuan apa yang baru kamu pahami?"></textarea>
+          <label for="rSulit">Kesulitan yang saya alami</label>
+          <textarea id="rSulit" rows="3" placeholder="Bagian mana yang masih sulit dan mengapa?"></textarea>
+          <label for="rRencana">Rencana perbaikan saya</label>
+          <textarea id="rRencana" rows="3" placeholder="Apa yang akan kamu lakukan untuk berkembang?"></textarea>
+          <label id="ratingLabel">Tingkat percaya diri saya (1 = belum yakin, 5 = sangat yakin)</label>
+          <div class="rating" role="radiogroup" aria-labelledby="ratingLabel">
+            <label><input type="radio" name="rating" value="1"><span>1</span></label>
+            <label><input type="radio" name="rating" value="2"><span>2</span></label>
+            <label><input type="radio" name="rating" value="3"><span>3</span></label>
+            <label><input type="radio" name="rating" value="4"><span>4</span></label>
+            <label><input type="radio" name="rating" value="5"><span>5</span></label>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary btn-small" type="submit">Simpan Refleksi 💙</button>
+            <button class="btn btn-soft btn-small" type="button" id="refDownload" disabled>Unduh (.txt)</button>
+            <button class="btn btn-soft btn-small" type="button" id="refClear">Kosongkan</button>
+          </div>
+        </form>
+        <div class="result" id="refResult" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. PUSTAKA -->
+<section id="pustaka" class="section band-sky">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="pill">08 · REFERENSI</span>
+      <h2>Daftar Pustaka</h2>
+    </div>
+    <ol class="refs reveal">
+      <li>FIBA. (2024). <em>Official Basketball Rules 2024</em>. Mies: International Basketball Federation (FIBA).</li>
+      <li>Oliver, J. (2004). <em>Basketball Fundamentals: Complete Mental and Physical Preparation</em>. Champaign, IL: Human Kinetics.</li>
+      <li>Perbasi. (n.d.). <em>Peraturan Resmi Bola Basket</em>. Jakarta: Persatuan Bola Basket Seluruh Indonesia.</li>
+      <li>Sodikun, I. (1992). <em>Olahraga Pilihan Bola Basket</em>. Jakarta: Departemen Pendidikan dan Kebudayaan, Direktorat Jenderal Pendidikan Tinggi.</li>
+      <li>Wissel, H. (2012). <em>Basketball: Steps to Success</em> (3rd ed.). Champaign, IL: Human Kinetics.</li>
+    </ol>
+    <p class="refs-note">Sesuaikan penulisan daftar pustaka dengan gaya selingkung yang ditetapkan dosen pengampu.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <h3>Basketball Skill Lab</h3>
+    <p>Belajar Bola Basket dari Dasar - media pembelajaran untuk mahasiswa pemula dan siswa SMP-SMA.</p>
+    <p class="by">Dibuat oleh <strong>Nayla Assiffa Sopyani</strong> · NIM 24521051 · Kelas 3D PJKR<br>
+    Dosen Pengampu: DR. Yopi Meirijal, M.Pd · Mata Kuliah Pembelajaran Bola Basket<br>
+    Program Studi PJKR · Tahun Akademik 2026/2027</p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Kembali ke atas">↑</button>
+
+<script>
+/* ===== Ilustrasi animasi teknik (SVG + SMIL) ===== */
+var ANIM=(function(){
+var SNAP=-1,TS=0;
+var NAVY='#1f3b73',SKYD='#3f9fe0',SKYM='#6dbbf0',SKY='#9fd3f8',CREAM='#fff8ec',PINK='#f8c1d3',FY=210;
+function n1(n){return Math.round(n*10)/10}
+function V(v){return v[SNAP>=0?Math.min(SNAP,v.length-1):0]}
+function A(attr,vals,kt,dur,type){
+  if(SNAP>=0||vals.length<2)return '';
+  var tag=type?'animateTransform':'animate';
+  return '<'+tag+' attributeName="'+attr+'"'+(type?' type="'+type+'"':'')+' dur="'+dur+'s" repeatCount="indefinite" calcMode="spline" keyTimes="'+kt.join(';')+'" keySplines="'+kt.slice(1).map(function(){return '.45 0 .25 1'}).join(';')+'" values="'+vals.join(';')+'"/>';
+}
+function showBetween(inner,a,b,dur){
+  var kts=[0],vs=[a<=0?1:0];
+  if(a>0){kts.push(a);vs.push(1)}
+  if(b<1){kts.push(b);vs.push(0)}
+  if(SNAP>=0){return (TS>=a-1e-6&&TS<b-1e-6)?'<g>'+inner+'</g>':''}
+  return '<g opacity="'+vs[0]+'">'+inner+'<animate attributeName="opacity" calcMode="discrete" dur="'+dur+'s" repeatCount="indefinite" keyTimes="'+kts.join(';')+'" values="'+vs.join(';')+'"/></g>';
+}
+function fadeOut(inner,from,to,dur){
+  if(SNAP>=0)return '<g>'+inner+'</g>';
+  return '<g>'+inner+'<animate attributeName="opacity" dur="'+dur+'s" repeatCount="indefinite" keyTimes="0;'+from+';'+to+';1" values="1;1;0;0"/></g>';
+}
+function seg(a){return 'M'+a.map(function(q){return n1(q[0])+' '+n1(q[1])}).join(' L')}
+
+/* sendi tokoh. p: x,h,l(lean),L,R (sudut lengan),f=[dxL,liftL,dxR,liftR] */
+function J(p,sc){
+  var T=48*sc,TH=38*sc,SH=38*sc,UA=28*sc,FA=26*sc,r=Math.PI/180,l=(p.l||0)*r;
+  var hip=[p.x,FY-p.h*sc];
+  var neck=[hip[0]+Math.sin(l)*T,hip[1]-Math.cos(l)*T];
+  var head=[neck[0]+Math.sin(l)*17*sc,neck[1]-Math.cos(l)*17*sc];
+  var f=p.f||[-12,0,12,0];
+  function leg(dx,lift,sign){
+    var ft=[p.x+dx*sc,FY-lift*sc],ex=ft[0]-hip[0],ey=ft[1]-hip[1],d=Math.sqrt(ex*ex+ey*ey),lim=TH+SH-1;
+    if(d>lim){ft=[hip[0]+ex/d*lim,hip[1]+ey/d*lim];ex=ft[0]-hip[0];ey=ft[1]-hip[1];d=lim}
+    var off=Math.sqrt(Math.max(0,TH*TH-d*d/4)),ux=ex/d,uy=ey/d;
+    return {k:[hip[0]+ex/2+uy*off*sign,hip[1]+ey/2-ux*off*sign],f:ft};
+  }
+  function arm(a){
+    var a1=a[0]*r,a2=a[1]*r,e=[neck[0]+UA*Math.sin(a1),neck[1]+UA*Math.cos(a1)];
+    return {e:e,h:[e[0]+FA*Math.sin(a2),e[1]+FA*Math.cos(a2)]};
+  }
+  var lg1=leg(f[0],f[1],p.kl||1),lg2=leg(f[2],f[3],p.kr||1),a1=arm(p.L||[0,0]),a2=arm(p.R||[0,0]);
+  return {hip:hip,neck:neck,head:head,kL:lg1.k,fL:lg1.f,kR:lg2.k,fR:lg2.f,eL:a1.e,hL:a1.h,eR:a2.e,hR:a2.h};
+}
+function limb(js,get,color,w,kt,dur){
+  var v=js.map(function(j){return seg(get(j))});
+  return '<path d="'+V(v)+'" fill="none" stroke="'+color+'" stroke-width="'+n1(w)+'" stroke-linecap="round" stroke-linejoin="round">'+A('d',v,kt,dur)+'</path>';
+}
+function headG(js,kt,dur,sc,front){
+  var v=js.map(function(j){return n1(j.head[0])+' '+n1(j.head[1])}),R=13*sc,s;
+  s='<g transform="translate('+V(v)+')">'+A('transform',v,kt,dur,'translate');
+  if(front){
+    s+='<circle cx="0" cy="'+n1(-R-3*sc)+'" r="'+n1(R*.5)+'" fill="'+NAVY+'"/>';
+    s+='<circle r="'+n1(R)+'" fill="'+CREAM+'" stroke="'+NAVY+'" stroke-width="'+n1(3*sc)+'"/>';
+    s+='<path d="M'+n1(-R*.95)+' '+n1(-R*.1)+' A'+n1(R)+' '+n1(R)+' 0 0 1 '+n1(R*.95)+' '+n1(-R*.1)+'" fill="none" stroke="'+NAVY+'" stroke-width="'+n1(5*sc)+'" stroke-linecap="round"/>';
+    s+='<circle cx="'+n1(-R*.4)+'" cy="'+n1(R*.15)+'" r="'+n1(1.9*sc)+'" fill="'+NAVY+'"/><circle cx="'+n1(R*.4)+'" cy="'+n1(R*.15)+'" r="'+n1(1.9*sc)+'" fill="'+NAVY+'"/>';
+    s+='<circle cx="'+n1(-R*.62)+'" cy="'+n1(R*.5)+'" r="'+n1(2.6*sc)+'" fill="'+PINK+'"/><circle cx="'+n1(R*.62)+'" cy="'+n1(R*.5)+'" r="'+n1(2.6*sc)+'" fill="'+PINK+'"/>';
+  }else{
+    s+='<circle cx="'+n1(-R*.75)+'" cy="'+n1(-R*.85)+'" r="'+n1(R*.5)+'" fill="'+NAVY+'"/>';
+    s+='<circle r="'+n1(R)+'" fill="'+CREAM+'" stroke="'+NAVY+'" stroke-width="'+n1(3*sc)+'"/>';
+    s+='<path d="M'+n1(-R*.97)+' '+n1(-R*.1)+' A'+n1(R)+' '+n1(R)+' 0 0 1 '+n1(R*.4)+' '+n1(-R*.93)+'" fill="none" stroke="'+NAVY+'" stroke-width="'+n1(5*sc)+'" stroke-linecap="round"/>';
+    s+='<circle cx="'+n1(R*.45)+'" cy="'+n1(R*.02)+'" r="'+n1(1.9*sc)+'" fill="'+NAVY+'"/><circle cx="'+n1(R*.35)+'" cy="'+n1(R*.5)+'" r="'+n1(2.6*sc)+'" fill="'+PINK+'"/>';
+  }
+  return s+'</g>';
+}
+function figure(poses,kt,dur,o){
+  o=o||{};var sc=o.sc||1,js=poses.map(function(p){return J(p,sc)}),shirt=o.shirt||SKY;
+  function lm(g,c,w){return limb(js,g,c,w*sc,kt,dur)}
+  var s='';
+  s+=lm(function(j){return [j.hip,j.kL,j.fL]},SKYD,8);
+  s+=lm(function(j){return [j.neck,j.eL,j.hL]},SKYD,7);
+  s+=lm(function(j){return [j.hip,j.neck]},NAVY,21)+lm(function(j){return [j.hip,j.neck]},shirt,14);
+  s+=lm(function(j){return [j.hip,j.kR,j.fR]},NAVY,8);
+  s+=headG(js,kt,dur,sc,o.front);
+  s+=lm(function(j){return [j.neck,j.eR,j.hR]},NAVY,7);
+  return {svg:'<g>'+s+'</g>',js:js};
+}
+/* bola: spec = [x,y] atau {h:'R'|'L'|'M',dx,dy} */
+function ballPos(spec,js,i){
+  if(spec.length===2&&typeof spec[0]==='number')return spec;
+  var j=js[i],h=spec.h==='R'?j.hR:spec.h==='L'?j.hL:[(j.hR[0]+j.hL[0])/2,(j.hR[1]+j.hL[1])/2];
+  return [h[0]+(spec.dx||0),h[1]+(spec.dy||0)];
+}
+function ball(specs,js,kt,dur,vis){
+  var v=specs.map(function(s,i){var p=ballPos(s,js,i);return n1(p[0])+' '+n1(p[1])});
+  var g='<g transform="translate('+V(v)+')">'+A('transform',v,kt,dur,'translate')+'<use href="#ball" x="-12" y="-12" width="24" height="24"/></g>';
+  return vis?fadeOut(g,vis[0],vis[1],dur):g;
+}
+function hoop(){
+  return '<path d="M380 50H396V210" fill="none" stroke="'+NAVY+'" stroke-width="6" stroke-linejoin="round"/>'+
+   '<rect x="372" y="12" width="8" height="60" rx="3" fill="#fff" stroke="'+NAVY+'" stroke-width="3"/>'+
+   '<path d="M344 58L350 84M354 58L355 86M364 58L361 84M347 70H363M349 80H361" fill="none" stroke="'+SKY+'" stroke-width="2.5" stroke-linecap="round"/>'+
+   '<path d="M340 56H372" stroke="'+SKYD+'" stroke-width="5" stroke-linecap="round"/>';
+}
+function pill(t,a,b,dur,x,y){
+  var w=Math.round(t.length*7.6+26);
+  var inner='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="28" rx="14" fill="'+NAVY+'"/><text x="'+(x+13)+'" y="'+(y+19)+'" fill="#fff" font-size="14" font-weight="700">'+t+'</text>';
+  return showBetween(inner,a,b,dur);
+}
+function scene(label,body,phases,dur,o){
+  o=o||{};
+  var s='<svg class="anim-svg" viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+label+'">';
+  s+='<rect width="400" height="240" fill="#e9f5ff"/>';
+  s+='<g fill="#fff" opacity=".9"><ellipse cx="300" cy="30" rx="30" ry="9"/><ellipse cx="322" cy="24" rx="18" ry="9"/><ellipse cx="40" cy="62" rx="24" ry="7"/><ellipse cx="58" cy="57" rx="14" ry="7"/></g>';
+  if(!o.noFloor)s+='<rect y="210" width="400" height="30" fill="#fbeed8"/><path d="M0 210H400" stroke="'+NAVY+'" stroke-width="3"/>';
+  s+=body;
+  phases.forEach(function(p){var w=Math.round(p[0].length*7.6+26);s+=pill(p[0],p[1],p[2],dur,o.right?400-w-12:12,12)});
+  return s+'</svg>';
+}
+function build(fn,kt){return function(snap){SNAP=(snap==null?-1:snap);TS=snap!=null?kt[snap]:0;return fn()}}
+
+/* ============ Operan ============ */
+var KP=[0,.15,.35,.5,.62,.9,1];
+function passScene(kind){
+  var D=4.4,P,B,Rr,extra='',lab;
+  var r0,r3,r4,r5;
+  if(kind==='chest'){
+    P=[{x:100,h:72,l:4,L:[-15,115],R:[-12,120],f:[-14,0,14,0]},{x:100,h:66,l:8,L:[-15,115],R:[-12,120],f:[-14,0,14,0]},
+       {x:108,h:68,l:12,L:[60,85],R:[65,88],f:[-18,2,32,0]},{x:112,h:72,l:12,L:[85,95],R:[88,100],f:[-18,4,32,0]},
+       {x:112,h:72,l:10,L:[88,100],R:[90,105],f:[-18,4,32,0]},{x:108,h:72,l:6,L:[10,100],R:[10,100],f:[-14,0,14,0]}];
+    P.push(P[0]);
+    B=[{h:'M',dx:10},{h:'M',dx:10,dy:2},{h:'M',dx:12,dy:2},{h:'M',dx:18},[256,103],[272,106],[134,106]];
+    r0={x:90,h:72,l:4,L:[65,85],R:[70,88],f:[-14,0,14,0]};
+    r4={x:90,h:70,l:6,L:[62,95],R:[65,98],f:[-14,0,14,0]};
+    r5={x:90,h:72,l:6,L:[15,125],R:[15,125],f:[-14,0,14,0]};
+    extra='<path d="M200 96Q230 90 254 102" fill="none" stroke="'+SKYD+'" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>';
+    lab=[['1 · Posisi siap',0,.15],['2 · Langkah &amp; dorong lengan',.15,.5],['3 · Lecutan pergelangan',.5,.62],['4 · Rekan menangkap',.62,.97]];
+  }else if(kind==='bounce'){
+    P=[{x:100,h:72,l:4,L:[-15,115],R:[-12,120],f:[-14,0,14,0]},{x:100,h:66,l:8,L:[-15,115],R:[-12,120],f:[-14,0,14,0]},
+       {x:108,h:68,l:12,L:[55,75],R:[58,78],f:[-18,2,32,0]},{x:112,h:72,l:12,L:[78,70],R:[80,72],f:[-18,4,32,0]},
+       {x:112,h:72,l:10,L:[82,68],R:[84,70],f:[-18,4,32,0]},{x:108,h:72,l:6,L:[10,100],R:[10,100],f:[-14,0,14,0]}];
+    P.push(P[0]);
+    B=[{h:'M',dx:10},{h:'M',dx:10,dy:2},{h:'M',dx:12,dy:4},[232,198],[262,126],[272,112],[134,106]];
+    r0={x:90,h:72,l:4,L:[35,60],R:[38,62],f:[-14,0,14,0]};
+    r4={x:90,h:70,l:6,L:[35,70],R:[38,72],f:[-14,0,14,0]};
+    r5={x:90,h:72,l:6,L:[10,110],R:[10,110],f:[-14,0,14,0]};
+    extra='<ellipse cx="232" cy="209" rx="12" ry="3.5" fill="'+SKYD+'" opacity=".55"/><text x="232" y="229" font-size="11" font-weight="700" fill="'+NAVY+'" text-anchor="middle">titik pantul ≈ ⅔ jarak</text>';
+    lab=[['1 · Posisi siap',0,.15],['2 · Langkah &amp; arahkan ke lantai',.15,.5],['3 · Bola memantul',.5,.62],['4 · Rekan menangkap',.62,.97]];
+  }else{
+    P=[{x:100,h:72,l:0,L:[130,110],R:[132,112],f:[-14,0,14,0]},{x:96,h:70,l:-4,L:[125,125],R:[127,127],f:[-14,0,14,0]},
+       {x:106,h:70,l:8,L:[112,105],R:[114,107],f:[-18,2,32,0]},{x:112,h:72,l:12,L:[105,95],R:[107,97],f:[-18,4,32,0]},
+       {x:112,h:72,l:12,L:[95,85],R:[97,87],f:[-18,4,32,0]},{x:108,h:72,l:4,L:[40,100],R:[40,100],f:[-14,0,14,0]}];
+    P.push(P[0]);
+    B=[{h:'M',dx:2,dy:-11},{h:'M',dx:-4,dy:-10},{h:'M',dx:10,dy:-10},{h:'M',dx:18,dy:-6},[256,103],[272,106],[134,106]];
+    r0={x:90,h:72,l:4,L:[65,85],R:[70,88],f:[-14,0,14,0]};
+    r4={x:90,h:70,l:6,L:[62,95],R:[65,98],f:[-14,0,14,0]};
+    r5={x:90,h:72,l:6,L:[15,125],R:[15,125],f:[-14,0,14,0]};
+    extra='<path d="M190 66Q226 40 254 100" fill="none" stroke="'+SKYD+'" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>';
+    lab=[['1 · Bola di atas kepala',0,.15],['2 · Langkah &amp; ayun ke depan',.15,.5],['3 · Lecutan pergelangan',.5,.62],['4 · Rekan menangkap',.62,.97]];
+  }
+  return build(function(){
+    var pa=figure(P,KP,D,{shirt:SKY});
+    var rp=[r0,r0,r0,r0,r4,r5,r0],rc=figure(rp,KP,D,{shirt:'#f3e2c4'});
+    var body=extra+pa.svg+'<g transform="translate(400 0) scale(-1 1)">'+rc.svg+'</g>'+ball(B,pa.js,KP,D,[.9,.93]);
+    return scene('Animasi '+kind+' pass',body,lab,D);
+  },KP);
+}
+
+/* ============ Dribbling ============ */
+var KD=[0,.2,.5,.8,1];
+function dribbleScene(){
+  var D=1.3,g={x:170,h:60,l:14,L:[55,100],f:[-16,0,18,0]};
+  function pr(a){var o={};for(var k in g)o[k]=g[k];o.R=a;return o}
+  var P=[pr([5,65]),pr([15,25]),pr([15,40]),pr([10,55]),pr([5,65])];
+  var B=[{h:'R',dy:14},{h:'R',dy:14},[202,199],[204,178],{h:'R',dy:14}];
+  return build(function(){
+    var f=figure(P,KD,D,{});
+    var body='<ellipse cx="203" cy="209" rx="12" ry="3.5" fill="'+SKYD+'" opacity=".5"/>'+f.svg+ball(B,f.js,KD,D);
+    return scene('Animasi dribbling dasar',body,[['Dorong dengan bantalan jari',0,.5],['Bola kembali, tangan menyambut',.5,1]],D);
+  },KD);
+}
+var KC=[0,.25,.5,.75,1];
+function crossScene(){
+  var D=2.2,g={x:200,h:60,l:0,f:[-26,0,26,0],kl:-1,kr:1};
+  function pr(L,R){var o={};for(var k in g)o[k]=g[k];o.L=L;o.R=R;return o}
+  var P=[pr([-45,-30],[25,12]),pr([-45,-25],[18,8]),pr([-25,-12],[45,30]),pr([-18,-8],[45,28]),pr([-45,-30],[25,12])];
+  var B=[[219,166],[200,198],[181,166],[200,198],[219,166]];
+  return build(function(){
+    var f=figure(P,KC,D,{front:true});
+    var body='<ellipse cx="200" cy="209" rx="14" ry="3.5" fill="'+SKYD+'" opacity=".5"/>'+f.svg+ball(B,f.js,KC,D);
+    return scene('Animasi crossover',body,[['1 · Dribble rendah, tangan kanan',0,.25],['2 · Dorong diagonal ke depan badan',.25,.5],['3 · Tangan kiri menerima',.5,.75],['4 · Dorong balik ke kanan',.75,1]],D);
+  },KC);
+}
+
+/* ============ Shooting BEEF ============ */
+var KS=[0,.2,.4,.55,.7,.8,.92,1];
+function shootScene(){
+  var D=5.5,sc=.8;
+  function pz(o){var b={x:130,h:68,l:6,R:[70,172],L:[78,168],f:[-16,0,20,0]};for(var k in o)b[k]=o[k];return b}
+  var fin={x:132,h:88,l:0,R:[148,128],L:[40,70],f:[-12,5,14,5]};
+  var P=[pz({}),pz({h:65}),pz({}),pz({h:84,l:2,R:[140,150],L:[100,130],f:[-14,0,14,0]}),pz(fin),pz(fin),pz(fin),pz({})];
+  var B=[{h:'R',dx:6,dy:-9},{h:'R',dx:6,dy:-9},{h:'R',dx:6,dy:-9},{h:'R',dx:6,dy:-10},[238,26],[300,22],[354,62],[356,124]];
+  return build(function(){
+    var f=figure(P,KS,D,{sc:sc}),js=f.js;
+    var hd=js[1].head,ex=js[2].eR,fl=js[0].fL,fr=js[0].fR,hh=js[4].hR;
+    var body=hoop();
+    body+=showBetween('<path d="M'+n1(fl[0])+' '+n1(FY+9)+'H'+n1(fr[0])+'" stroke="'+NAVY+'" stroke-width="2.5" stroke-dasharray="4 4"/><text x="'+n1((fl[0]+fr[0])/2)+'" y="'+(FY+24)+'" text-anchor="middle" font-size="11" font-weight="700" fill="'+NAVY+'">kaki selebar bahu</text>',0,.2,D);
+    body+=showBetween('<path d="M'+n1(hd[0]+8)+' '+n1(hd[1])+'L338 58" stroke="'+SKYD+'" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/><text x="'+n1(hd[0]+70)+'" y="'+n1(hd[1]+18)+'" font-size="11" font-weight="700" fill="'+NAVY+'">pandang ring</text>',.2,.4,D);
+    body+=showBetween('<text x="'+n1(ex[0]+22)+'" y="'+n1(ex[1]+30)+'" font-size="11" font-weight="700" fill="'+NAVY+'">siku membentuk L (±90°)</text>',.4,.55,D);
+    body+=showBetween('<text x="'+n1(hh[0]+24)+'" y="'+n1(hh[1]-6)+'" font-size="11" font-weight="700" fill="'+NAVY+'">jari menunjuk ke ring</text>',.7,1,D);
+    body+=f.svg+ball(B,js,KS,D,[.92,.99]);
+    return scene('Animasi shooting dengan rumus BEEF',body,[['B · Balance',0,.2],['E · Eyes',.2,.4],['E · Elbow',.4,.55],['F · Follow-through',.55,1]],D);
+  },KS);
+}
+
+/* ============ Lay-up ============ */
+var KL=[0,.14,.28,.42,.56,.7,.84,1];
+function layupScene(mirror){
+  var D=5.6,sc=.75;
+  var P=[{x:50,h:70,l:12,R:[30,15],L:[-35,-25],f:[-18,0,20,6]},
+         {x:120,h:68,l:12,R:[30,100],L:[45,105],f:[-20,5,26,0]},
+         {x:195,h:62,l:8,R:[50,145],L:[60,140],f:[24,0,-16,8]},
+         {x:255,h:96,l:0,R:[150,165],L:[90,140],f:[0,2,20,50]},
+         {x:300,h:116,l:-4,R:[160,150],L:[80,150],f:[-2,10,18,66]},
+         {x:316,h:118,l:-4,R:[160,150],L:[80,150],f:[-2,10,18,66]},
+         {x:326,h:70,l:4,R:[120,60],L:[60,20],f:[-14,0,16,0]},
+         {x:330,h:72,l:0,R:[20,10],L:[20,10],f:[-12,0,12,0]}];
+  var B=[{h:'R',dx:4,dy:14},{h:'M',dx:8},{h:'M',dx:8,dy:-4},{h:'R',dx:2,dy:-12},{h:'R',dx:6,dy:-12},[360,38],[356,90],[354,170]];
+  var PH=mirror?[['1 · Dribble mendekati ring (kiri)',0,.14],['2 · Langkah 1: KIRI',.14,.28],['3 · Langkah 2: KANAN (tumpu)',.28,.42],['4 · Lompat, lutut kiri naik',.42,.56],['5 · Letakkan bola di papan',.56,.84],['6 · Mendarat seimbang',.84,1]]:
+              [['1 · Dribble mendekati ring (kanan)',0,.14],['2 · Langkah 1: KANAN',.14,.28],['3 · Langkah 2: KIRI (tumpu)',.28,.42],['4 · Lompat, lutut kanan naik',.42,.56],['5 · Letakkan bola di papan',.56,.84],['6 · Mendarat seimbang',.84,1]];
+  return build(function(){
+    var f=figure(P,KL,D,{sc:sc});
+    var inner=hoop()+f.svg+ball(B,f.js,KL,D,[.86,.95]);
+    var body=mirror?'<g transform="translate(400 0) scale(-1 1)">'+inner+'</g>':inner;
+    return scene(mirror?'Animasi lay-up sisi kiri':'Animasi lay-up sisi kanan',body,PH,D,{right:mirror});
+  },KL);
+}
+
+/* ============ Pivot (tampak atas) ============ */
+var KV=[0,.12,.3,.45,.6,.78,.9,1];
+function pivotScene(){
+  var D=6,AN=[0,0,90,90,0,-90,-90,0],Px=200,Py=146;
+  return build(function(){
+    var ang=AN.map(function(a){return a+' '+Px+' '+Py});
+    var cx=Px-20,cy=Py-30;
+    var g='<g transform="rotate('+V(ang)+')">'+A('transform',ang,KV,D,'rotate');
+    /* kaki bebas */
+    g+='<ellipse cx="'+(Px-34)+'" cy="'+(Py-2)+'" rx="8" ry="14" fill="'+SKYM+'" stroke="'+NAVY+'" stroke-width="3"/>';
+    /* lengan + bola */
+    g+='<path d="M'+(cx-28)+' '+(cy-4)+'L'+(cx-20)+' '+(cy-34)+'M'+(cx+28)+' '+(cy-4)+'L'+(cx+20)+' '+(cy-34)+'" stroke="'+NAVY+'" stroke-width="6" stroke-linecap="round"/>';
+    g+='<g transform="translate('+cx+' '+(cy-42)+')"><use href="#ball" x="-12" y="-12" width="24" height="24"/></g>';
+    /* bahu, kepala */
+    g+='<rect x="'+(cx-34)+'" y="'+(cy-10)+'" width="68" height="20" rx="10" fill="'+SKY+'" stroke="'+NAVY+'" stroke-width="3.5"/>';
+    g+='<circle cx="'+cx+'" cy="'+(cy+9)+'" r="6" fill="'+NAVY+'"/>';
+    g+='<circle cx="'+cx+'" cy="'+cy+'" r="12" fill="'+CREAM+'" stroke="'+NAVY+'" stroke-width="3"/>';
+    g+='<path d="M'+(cx-4)+' '+(cy-9)+'L'+cx+' '+(cy-15)+'L'+(cx+4)+' '+(cy-9)+'Z" fill="'+NAVY+'"/>';
+    g+='</g>';
+    var body='<g transform="translate('+Px+' '+Py+') scale(1.15) translate('+(-Px)+' '+(-Py)+')">';
+    body+='<circle cx="'+Px+'" cy="'+Py+'" r="58" fill="none" stroke="'+SKYM+'" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>';
+    body+=g;
+    body+='<ellipse cx="'+Px+'" cy="'+Py+'" rx="8" ry="14" fill="'+NAVY+'"/>';
+    body+='<circle cx="'+Px+'" cy="'+Py+'" r="'+(SNAP>=0?20:14)+'" fill="none" stroke="'+SKYD+'" stroke-width="3">'+(SNAP>=0?'':'<animate attributeName="r" values="13;22;13" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/>')+'</circle>';
+    body+='</g>';
+    body+='<text x="'+(Px+56)+'" y="'+(Py+46)+'" font-size="12" font-weight="800" fill="'+NAVY+'">kaki poros</text><text x="'+(Px+56)+'" y="'+(Py+60)+'" font-size="11" font-weight="700" fill="'+NAVY+'">(tidak bergeser)</text>';
+    body+='<text x="14" y="230" font-size="11" font-weight="700" fill="'+NAVY+'">Tampak dari atas · arah hidung = arah hadap pemain</text>';
+    return scene('Animasi pivot tampak atas',body,[['1 · Tentukan kaki poros',0,.12],['2 · Front pivot (putar ke depan)',.12,.45],['Kembali ke posisi awal',.45,.6],['3 · Reverse pivot (putar ke belakang)',.6,.9]],D,{noFloor:true});
+  },KV);
+}
+
+/* ============ Footwork: jump stop + triple threat ============ */
+var KF=[0,.18,.36,.5,.68,.86,1];
+function footScene(){
+  var D=5.2;
+  function pz(o){var b={x:170,h:64,l:8,R:[25,95],L:[30,100],f:[-16,0,16,0]};for(var k in o)b[k]=o[k];return b}
+  var P=[pz({x:70,h:72,l:12,R:[40,110],L:[45,115],f:[-20,0,22,8]}),pz({x:120,h:92,l:8,R:[40,110],L:[45,115],f:[-8,14,16,12]}),
+         pz({x:168,h:62,l:12,R:[35,105],L:[40,110]}),pz({x:172,h:58,l:14,R:[30,100],L:[35,105]}),pz({}),pz({}),pz({})];
+  var B=[];for(var i=0;i<7;i++)B.push({h:'M',dx:10,dy:2});
+  return build(function(){
+    var f=figure(P,KF,D,{}),js=f.js;
+    var main=fadeOut(f.svg+ball(B,js,KF,D),.9,.97,D);
+    var tt='<g font-size="13" font-weight="800" fill="'+NAVY+'">'+
+      '<rect x="176" y="42" width="62" height="24" rx="12" fill="'+SKY+'"/><text x="207" y="59" text-anchor="middle">Tembak</text>'+
+      '<rect x="236" y="104" width="50" height="24" rx="12" fill="'+SKY+'"/><text x="261" y="121" text-anchor="middle">Oper</text>'+
+      '<rect x="212" y="170" width="68" height="24" rx="12" fill="'+SKY+'"/><text x="246" y="187" text-anchor="middle">Dribble</text></g>';
+    var body='<path d="M70 210H172" stroke="'+SKYM+'" stroke-width="0"/>'+main+showBetween(tt,.68,1,D);
+    return scene('Animasi jump stop dan triple threat',body,[['1 · Berlari menerima bola',0,.18],['2 · Jump stop: 2 kaki mendarat',.18,.5],['3 · Triple threat',.5,1]],D);
+  },KF);
+}
+
+var S={chest:passScene('chest'),bounce:passScene('bounce'),overhead:passScene('overhead'),dribble:dribbleScene(),cross:crossScene(),
+  shoot:shootScene(),layupR:layupScene(false),layupL:layupScene(true),pivot:pivotScene(),foot:footScene()};
+var FR={chest:KP,bounce:KP,overhead:KP,dribble:KD,cross:KC,shoot:KS,layupR:KL,layupL:KL,pivot:KV,foot:KF};
+return {make:function(k){return S[k]()},snap:function(k,i){return S[k](i)},frames:FR,keys:Object.keys(S)};
+})();
+
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var store={
+  get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+
+/* ---------- Navigasi ---------- */
+var menuBtn=$('.menu-btn'),menu=$('#menu');
+menuBtn.addEventListener('click',function(){
+  var o=menu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(o));
+});
+$$('#menu a').forEach(function(a){a.addEventListener('click',function(){
+  menu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');
+})});
+var toTop=$('#toTop');
+toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+window.addEventListener('scroll',function(){toTop.classList.toggle('show',window.scrollY>600)},{passive:true});
+
+/* ---------- Tujuan ---------- */
+var TUJUAN=[
+  {t:'Dribbling',d:'Peserta mampu menggiring bola dengan tangan kanan dan tangan kiri menggunakan bantalan jari sejauh 10 meter dengan kepala tegak.',i:'Indikator: bola tidak lepas kendali pada minimal 8 dari 10 percobaan.'},
+  {t:'Passing',d:'Peserta mampu melakukan chest pass, bounce pass, dan overhead pass secara berpasangan pada jarak 4 meter.',i:'Indikator: minimal 7 dari 10 operan tepat sasaran untuk tiap jenis operan.'},
+  {t:'Shooting (BEEF)',d:'Peserta mampu melakukan tembakan satu tangan dengan menerapkan unsur Balance, Eyes, Elbow, dan Follow-through dari jarak dekat ring.',i:'Indikator: minimal 5 dari 10 tembakan mengenai atau masuk ring dengan teknik BEEF yang benar.'},
+  {t:'Lay-up',d:'Peserta mampu melakukan lay-up dari sisi kanan dan kiri dengan urutan langkah dan kaki tumpu yang benar.',i:'Indikator: minimal 3 dari 5 percobaan di tiap sisi dengan langkah benar tanpa travelling.'},
+  {t:'Pivot & Footwork',d:'Peserta mampu menjelaskan dan memperagakan pivot dengan kaki poros tetap menempel di lantai.',i:'Indikator: pivot depan dan belakang dilakukan tanpa kaki poros bergeser.'}
+];
+$('#objectives').innerHTML=TUJUAN.map(function(o,i){
+  return '<article class="card obj reveal"><div class="num">'+(i+1)+'</div><h3>'+o.t+'</h3><p>'+o.d+'</p><span class="chip">'+o.i+'</span></article>';
+}).join('');
+
+/* ---------- Materi ---------- */
+var MATERI=[
+{id:'passing',label:'Passing',icon:'🤲',
+ intro:'Passing (mengoper bola) adalah cara memindahkan bola antarpemain. Operan yang cepat, akurat, dan tepat waktu membuat permainan tim lebih efisien. Prinsip umum: lihat sasaran, langkahkan kaki ke arah operan, lecutkan pergelangan tangan, dan akhiri dengan follow-through.',
+ topics:[
+  {name:'1. Chest Pass (Operan Dada)',anim:'chest',cap:'Tampak samping. Perhatikan langkah kaki, lengan yang diluruskan, dan lecutan pergelangan tangan.',desc:'Operan paling dasar, cocok untuk jarak dekat sampai menengah tanpa penjagaan di depan.',
+   steps:['Berdiri dengan kaki selebar bahu, lutut sedikit ditekuk, badan seimbang.','Pegang bola dengan kedua tangan di depan dada; jari terbuka, ibu jari saling berhadapan, siku ditekuk dekat badan.','Pandang sasaran, yaitu dada rekan.','Langkahkan satu kaki ke depan sambil meluruskan kedua lengan ke arah sasaran.','Lepaskan bola dengan lecutan pergelangan tangan sehingga ibu jari berputar ke bawah.','Akhiri dengan lengan lurus dan jari menunjuk ke sasaran (follow-through).'],
+   mistakes:['Bola dipegang dengan telapak tangan penuh, bukan dengan jari.','Siku terbuka lebar sehingga arah operan melenceng.','Tidak melangkah, sehingga operan lemah.','Tidak melihat sasaran atau memberi operan terlalu tinggi dan rendah.'],
+   tip:'Bayangkan kamu mendorong bola menembus dinding tepat ke dada temanmu.'},
+  {name:'2. Bounce Pass (Operan Pantul)',anim:'bounce',cap:'Bola dipantulkan sekitar dua pertiga jarak menuju rekan, lalu sampai setinggi pinggang.',desc:'Digunakan untuk melewati lawan yang menjaga dengan tangan terangkat. Operan ini lebih lambat tetapi sulit dipotong.',
+   steps:['Ambil posisi siap seperti pada chest pass.','Pegang bola di depan dada dengan kedua tangan.','Arahkan bola ke lantai pada titik sekitar dua pertiga jarak menuju rekan.','Langkahkan kaki ke depan sambil meluruskan lengan dan melecutkan pergelangan tangan.','Bola memantul dan sampai pada rekan setinggi pinggang.'],
+   mistakes:['Pantulan terlalu dekat dengan pengumpan sehingga bola kehilangan tenaga.','Pantulan terlalu dekat dengan penerima sehingga sulit ditangkap.','Operan terlalu keras atau terlalu pelan.','Badan menegak dan tidak melangkah.'],
+   tip:'Titik pantul ideal kira-kira dua pertiga jarak ke penerima. Sesuaikan dengan kekuatan dorongan.'},
+  {name:'3. Overhead Pass (Operan di Atas Kepala)',anim:'overhead',cap:'Bola dipegang di atas dahi, lalu diayun ke depan dengan lecutan pergelangan tangan.',desc:'Cocok untuk operan jarak jauh atau saat lawan menjaga rendah.',
+   steps:['Berdiri tegak seimbang, lutut sedikit ditekuk.','Angkat bola dengan kedua tangan hingga di atas dahi; siku sedikit menekuk.','Langkahkan satu kaki ke depan.','Ayunkan kedua lengan ke depan sambil melecutkan pergelangan tangan.','Akhiri dengan jari menunjuk ke arah sasaran dan lengan terulur.'],
+   mistakes:['Bola ditarik terlalu jauh ke belakang kepala sehingga operan lambat dan mudah dipotong.','Siku terlalu terbuka.','Operan dilepas hanya dengan satu tangan.','Bola dilepas terlalu rendah sehingga mudah dipotong lawan.'],
+   tip:'Pegang bola tinggi dan dekat kepala; gerakan cepat membuat operan sulit ditebak.'}
+ ]},
+{id:'dribbling',label:'Dribbling',icon:'💙',
+ intro:'Dribbling adalah menggiring bola dengan memantulkannya ke lantai menggunakan satu tangan. Teknik ini memungkinkan pemain bergerak sambil menguasai bola.',
+ topics:[
+  {name:'1. Dribbling Dasar',anim:'dribble',cap:'Lutut ditekuk, kepala tegak, bola didorong dengan bantalan jari setinggi pinggang.',desc:'Latih dengan tangan kanan dan kiri secara seimbang.',
+   steps:['Tekuk lutut, condongkan badan sedikit ke depan, dan angkat kepala.','Rentangkan jari-jari dan pantulkan bola dengan bantalan jari, bukan telapak tangan.','Gunakan gerakan pergelangan tangan dan lengan bawah secara rileks.','Jaga tinggi pantulan setinggi pinggang untuk dribble biasa, dan setinggi lutut saat dijaga lawan.','Gunakan tangan yang lain dan badan untuk melindungi bola.','Pandang ke depan, bukan ke bola.'],
+   mistakes:['Menampar bola dengan telapak tangan sehingga bola sulit dikontrol.','Menatap bola terus-menerus.','Badan tegak kaku dan lutut lurus.','Pantulan terlalu tinggi sehingga mudah direbut.','Berhenti dribble lalu menggiring lagi (double dribble).'],
+   tip:'Mulailah dengan gerakan pelan di tempat, lalu tambah kecepatan sedikit demi sedikit.'},
+  {name:'2. Crossover (Ganti Tangan)',anim:'cross',cap:'Tampak depan. Bola didorong diagonal rendah dari tangan kanan ke tangan kiri, lalu kembali.',desc:'Variasi dasar untuk mengubah arah dan melewati lawan.',
+   steps:['Dribble rendah dengan tangan kanan sambil bergerak maju.','Dorong bola secara diagonal ke depan badan menuju tangan kiri.','Tangan kiri menerima bola dan langsung melanjutkan dribble.','Ubah arah gerak badan searah tangan baru.','Ulangi dari kiri ke kanan.'],
+   mistakes:['Pantulan terlalu tinggi saat berganti tangan.','Bola dipantulkan terlalu jauh dari badan.','Tidak menggerakkan badan sehingga perpindahan mudah dibaca.'],
+   tip:'Latih secara pelan lebih dulu; ketepatan lebih penting daripada kecepatan.'}
+ ]},
+{id:'shooting',label:'Shooting (BEEF)',icon:'🎯',
+ intro:'Shooting adalah teknik memasukkan bola ke ring. Rumus BEEF membantu pemula mengingat empat unsur penting tembakan satu tangan.',
+ topics:[
+  {name:'Tembakan Satu Tangan dengan Rumus BEEF',anim:'shoot',cap:'Ikuti urutan B-E-E-F: seimbang, pandang ring, siku membentuk L, lalu lecutan pergelangan tangan.',desc:'Mulailah dari jarak dekat (1-2 meter dari ring) agar fokus pada bentuk gerakan, bukan pada jarak.',
+   beef:[
+    {l:'B',t:'Balance',d:'Kaki selebar bahu, kaki tembak sedikit di depan, lutut ditekuk, badan seimbang.'},
+    {l:'E',t:'Eyes',d:'Pandang ring (bagian depan ring atau titik sasaran) sejak awal sampai bola masuk.'},
+    {l:'E',t:'Elbow',d:'Siku tangan tembak berada di bawah bola membentuk huruf L dan lurus ke arah ring.'},
+    {l:'F',t:'Follow-through',d:'Luruskan lengan, lecutkan pergelangan tangan ke bawah, jari menunjuk ke ring.'}
+   ],
+   steps:['Berdiri menghadap ring dengan posisi seimbang (Balance).','Letakkan bola pada telapak tangan tembak dengan jari terbuka; tangan lain hanya menyangga di sisi bola.','Tekuk lutut, pandang sasaran di ring (Eyes).','Posisikan siku tangan tembak di bawah bola dan lurus ke ring (Elbow).','Luruskan lutut dan badan, lalu dorong bola ke atas ke arah ring.','Luruskan lengan dan lecutkan pergelangan tangan ke bawah seperti meraih toples kue di rak atas (Follow-through).','Tahan posisi akhir sampai bola menyentuh ring.'],
+   mistakes:['Siku melebar ke luar sehingga bola melenceng.','Hanya mendorong dengan lengan tanpa tenaga dari kaki.','Menatap bola, bukan sasaran.','Tidak melecutkan pergelangan tangan dan menurunkan tangan terlalu cepat.','Badan miring atau jatuh ke belakang saat melepas bola.','Bola dipegang dengan seluruh telapak tangan, tanpa celah antara bola dan telapak.'],
+   tip:'Putaran bola yang bagus mengarah ke belakang (backspin). Itu tanda lecutan pergelangan tanganmu benar.'}
+ ]},
+{id:'layup',label:'Lay-up',icon:'🚀',
+ intro:'Lay-up adalah tembakan dekat ring yang dilakukan sambil bergerak, dengan bantuan lompatan dan papan pantul. Hafalkan iramanya: kanan - kiri - naik untuk sisi kanan, dan sebaliknya untuk sisi kiri.',
+ topics:[
+  {name:'1. Lay-up Sisi Kanan',anim:'layupR',cap:'Irama kanan - kiri - naik: langkah kanan, tumpu kaki kiri, lutut kanan naik, bola diletakkan di papan.',desc:'Pendekatan dari sisi kanan ring menggunakan tangan kanan.',
+   steps:['Giring bola menuju ring dari sisi kanan.','Langkah pertama dengan kaki kanan sambil menangkap bola dengan dua tangan.','Langkah kedua dengan kaki kiri sebagai kaki tumpu, kuat dan menapak penuh.','Angkat lutut kanan ke atas dan lompat tegak lurus ke atas, bukan jauh ke depan.','Luruskan lengan kanan; letakkan bola dengan lembut pada sudut atas kotak kecil di papan pantul.','Mendarat dengan dua kaki dalam keadaan seimbang.'],
+   mistakes:['Kaki tumpu salah (menolak dengan kaki kanan saat lay-up kanan).','Melompat ke depan, bukan ke atas.','Bola dilempar keras ke papan, bukan diletakkan lembut.','Mengambil lebih dari dua langkah setelah menangkap bola (travelling).','Tidak menatap titik sasaran di papan.'],
+   tip:'Ucapkan dalam hati: kanan - kiri - naik. Irama membantu langkahmu stabil.'},
+  {name:'2. Lay-up Sisi Kiri',anim:'layupL',cap:'Cerminan lay-up kanan: langkah kiri, tumpu kaki kanan, lutut kiri naik, tangan kiri menembak.',desc:'Cerminan dari lay-up kanan. Berlatih sisi kiri membuat permainanmu tidak mudah ditebak.',
+   steps:['Giring bola menuju ring dari sisi kiri.','Langkah pertama dengan kaki kiri sambil menangkap bola.','Langkah kedua dengan kaki kanan sebagai kaki tumpu.','Angkat lutut kiri dan lompat tegak ke atas.','Luruskan lengan kiri dan letakkan bola lembut pada papan pantul.','Mendarat dengan dua kaki seimbang.'],
+   mistakes:['Menggunakan tangan kanan saat dari sisi kiri.','Langkah terlalu panjang sehingga lompatan tidak tegak.','Kaki tumpu kurang kuat karena kurang latihan.','Bola terlalu tinggi atau terlalu keras di papan.'],
+   tip:'Awali dengan berjalan, tanpa dribble, sampai urutan kaki otomatis.'}
+ ]},
+{id:'pivot',label:'Pivot & Footwork',icon:'👟',
+ intro:'Footwork adalah dasar gerak kaki yang membuat semua teknik lain lebih stabil. Pivot memungkinkan pemain memutar badan melindungi bola dan mencari ruang operan tanpa melanggar aturan travelling.',
+ topics:[
+  {name:'1. Pivot (Memutar dengan Kaki Poros)',anim:'pivot',cap:'Tampak dari atas. Kaki poros tetap di tempat, hanya kaki bebas dan badan yang berputar.',desc:'Satu kaki menjadi poros dan tetap menempel di lantai; kaki lain bebas melangkah.',
+   steps:['Tangkap bola dan tentukan kaki poros (pivot foot).','Tekuk lutut dan jaga badan tetap rendah serta seimbang.','Putar badan dengan bertumpu pada ujung kaki poros.','Front pivot: kaki bebas melangkah maju. Reverse pivot: kaki bebas melangkah mundur.','Lindungi bola dengan siku keluar dan bola dekat badan.','Angkat kepala untuk mencari rekan yang bebas.'],
+   mistakes:['Kaki poros terangkat atau terseret sehingga terjadi travelling.','Badan menegak sehingga mudah kehilangan keseimbangan.','Bola dipegang jauh dari badan sehingga mudah direbut.','Memutar tanpa melihat situasi sekitar.'],
+   tip:'Bayangkan kaki poros "menempel" pada lantai dengan perekat; hanya boleh berputar di tempat.'},
+  {name:'2. Footwork Dasar: Triple Threat & Berhenti',anim:'foot',cap:'Jump stop dengan dua kaki mendarat bersamaan, lalu siap menembak, mengoper, atau dribble.',desc:'Posisi siap setelah menerima bola agar bisa menembak, mengoper, atau dribble.',
+   steps:['Terima bola dengan posisi siap dan lutut ditekuk.','Triple threat: pegang bola di dekat pinggul dengan kaki selebar bahu, siap menembak, mengoper, atau dribble.','Jump stop: lompat kecil lalu mendarat dengan kedua kaki bersamaan, sehingga bebas memilih kaki poros.','Stride stop: mendarat satu kaki lalu kaki lain; kaki yang lebih dulu menyentuh lantai menjadi kaki poros.','Setelah berhenti, segera pivot atau lakukan operan.'],
+   mistakes:['Menerima bola dengan badan tegak dan kaki rapat.','Mendarat tidak seimbang setelah jump stop.','Mengambil langkah tambahan setelah berhenti.','Menunduk melihat bola sehingga tidak melihat rekan.'],
+   tip:'Ingat dua hal: berhenti seimbang, lalu pandang situasi.'}
+ ]}
+];
+
+function animBlock(t){
+  return '<figure class="anim" data-anim="'+t.anim+'"><div class="anim-stage"></div><figcaption><span>🎬 <strong>Animasi gerakan:</strong> '+t.cap+'</span><span class="anim-ctl"><button type="button" data-act="toggle">⏸ Jeda</button><button type="button" data-act="replay">↺ Ulang</button></span></figcaption></figure>';
+}
+function renderPanel(m){
+  var h='<p class="panel-intro">'+m.intro+'</p>';
+  m.topics.forEach(function(t){
+    h+='<article class="topic"><h3>'+t.name+'</h3>';
+    if(t.desc)h+='<p class="topic-desc">'+t.desc+'</p>';
+    if(t.beef){
+      h+='<div class="beef">'+t.beef.map(function(b){return '<div class="beef-card"><span class="beef-letter">'+b.l+'</span><h4>'+b.t+'</h4><p>'+b.d+'</p></div>'}).join('')+'</div>';
+    }
+    if(t.anim)h+=animBlock(t);
+    h+='<div class="two-col"><div class="col"><h4>✨ Langkah-langkah</h4><ol class="steps">'+t.steps.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></div>';
+    h+='<div class="col err-col"><h4>🔍 Kesalahan umum</h4><ul class="errors">'+t.mistakes.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>';
+    if(t.tip)h+='<div class="tip">💙 <strong>Tips:</strong> '+t.tip+'</div>';
+    h+='</div></div></article>';
+  });
+  return h;
+}
+var tabsEl=$('#materiTabs'),panelsEl=$('#materiPanels');
+var reduceMotion=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function mountAnims(panel){
+  $$('.anim',panel).forEach(function(fg){
+    var st=$('.anim-stage',fg),svg=st.querySelector('svg');
+    if(!svg){
+      try{st.innerHTML=ANIM.make(fg.getAttribute('data-anim'))}catch(e){return}
+      svg=st.querySelector('svg');
+      if(reduceMotion&&svg&&svg.pauseAnimations){svg.pauseAnimations();try{svg.setCurrentTime(1.6)}catch(e){}$('[data-act="toggle"]',fg).textContent='▶ Putar'}
+    }else if(svg.setCurrentTime&&!reduceMotion){try{svg.setCurrentTime(0)}catch(e){}}
+  });
+}
+panelsEl.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-act]');if(!b)return;
+  var fg=b.closest('.anim'),svg=fg&&fg.querySelector('svg');if(!svg||!svg.pauseAnimations)return;
+  var tg=$('[data-act="toggle"]',fg);
+  if(b.getAttribute('data-act')==='toggle'){
+    if(svg.animationsPaused()){svg.unpauseAnimations();tg.textContent='⏸ Jeda'}else{svg.pauseAnimations();tg.textContent='▶ Putar'}
+  }else{svg.setCurrentTime(0);svg.unpauseAnimations();tg.textContent='⏸ Jeda'}
+});
+function activate(i,focus){
+  $$('.tab',tabsEl).forEach(function(b,j){
+    var on=i===j;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;
+    if(on&&focus)b.focus();
+  });
+  $$('.panel',panelsEl).forEach(function(p,j){p.classList.toggle('active',i===j)});
+  mountAnims($$('.panel',panelsEl)[i]);
+}
+MATERI.forEach(function(m,i){
+  var b=document.createElement('button');
+  b.type='button';b.className='tab';b.id='tab-'+m.id;b.setAttribute('role','tab');
+  b.setAttribute('aria-controls','panel-'+m.id);
+  b.innerHTML='<span aria-hidden="true">'+m.icon+'</span> '+m.label;
+  b.addEventListener('click',function(){activate(i)});
+  b.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){e.preventDefault();activate((i+1)%MATERI.length,true)}
+    if(e.key==='ArrowLeft'){e.preventDefault();activate((i-1+MATERI.length)%MATERI.length,true)}
+  });
+  tabsEl.appendChild(b);
+  var p=document.createElement('div');
+  p.className='panel';p.id='panel-'+m.id;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','tab-'+m.id);
+  p.innerHTML=renderPanel(m);
+  panelsEl.appendChild(p);
+});
+activate(0);
+
+/* ---------- Video ---------- */
+var VIDEOS=[
+  {id:'passing',t:'Passing (Chest, Bounce, Overhead)'},
+  {id:'dribbling',t:'Dribbling'},
+  {id:'shooting',t:'Shooting dengan Rumus BEEF'},
+  {id:'layup',t:'Lay-up Kanan & Kiri'},
+  {id:'pivot',t:'Pivot & Footwork'}
+];
+function ytId(u){
+  var m=String(u||'').trim().match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/);
+  return m?m[1]:null;
+}
+var savedVideos=store.get('bsl_videos',{});
+var vg=$('#videoGrid');
+vg.innerHTML=VIDEOS.map(function(v){
+  return '<article class="card video-card reveal"><h3>🎬 '+v.t+'</h3>'+
+   '<div class="video-frame" id="vf-'+v.id+'"><span>Belum ada video.<br>Tempel tautan YouTube di bawah ini.</span></div>'+
+   '<div class="video-input"><label class="sr-only" for="vi-'+v.id+'">Tautan YouTube untuk '+v.t+'</label>'+
+   '<input type="text" id="vi-'+v.id+'" placeholder="https://www.youtube.com/watch?v=..." inputmode="url" autocomplete="off">'+
+   '<button type="button" class="btn btn-primary btn-small" data-show="'+v.id+'">Tampilkan</button>'+
+   '<button type="button" class="btn btn-soft btn-small" data-del="'+v.id+'">Hapus</button></div>'+
+   '<p class="hint" id="vh-'+v.id+'"></p></article>';
+}).join('');
+function showVideo(id,url,silent){
+  var frame=$('#vf-'+id),hint=$('#vh-'+id),vid=ytId(url);
+  if(!vid){
+    if(!silent){hint.textContent='Tautan belum valid. Pastikan berasal dari YouTube.';hint.className='hint error'}
+    return;
+  }
+  frame.className='video-frame filled';
+  frame.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+vid+'" title="Video demonstrasi" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  hint.textContent='Video berhasil ditampilkan.';hint.className='hint';
+  savedVideos[id]=url;store.set('bsl_videos',savedVideos);
+}
+function clearVideo(id){
+  var frame=$('#vf-'+id);
+  frame.className='video-frame';
+  frame.innerHTML='<span>Belum ada video.<br>Tempel tautan YouTube di bawah ini.</span>';
+  $('#vi-'+id).value='';$('#vh-'+id).textContent='';$('#vh-'+id).className='hint';
+  delete savedVideos[id];store.set('bsl_videos',savedVideos);
+}
+vg.addEventListener('click',function(e){
+  var s=e.target.closest('[data-show]'),d=e.target.closest('[data-del]');
+  if(s){var id=s.getAttribute('data-show');showVideo(id,$('#vi-'+id).value)}
+  if(d){clearVideo(d.getAttribute('data-del'))}
+});
+vg.addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();var id=e.target.id.replace('vi-','');showVideo(id,e.target.value)}
+});
+VIDEOS.forEach(function(v){if(savedVideos[v.id]){$('#vi-'+v.id).value=savedVideos[v.id];showVideo(v.id,savedVideos[v.id],true)}});
+
+/* ---------- Latihan ---------- */
+var LATIHAN=[
+ {t:'Dribbling 5 Menit',dur:'5 menit',alat:'1 bola per orang',org:'Individu',
+  steps:['Menit 1: dribble di tempat dengan tangan kanan.','Menit 2: dribble di tempat dengan tangan kiri.','Menit 3: dribble bergantian kanan-kiri sambil berjalan.','Menit 4: dribble rendah setinggi lutut.','Menit 5: dribble maju dan mundur dengan arah zig-zag.'],
+  target:'Bola tetap terkendali dan kepala tegak (tidak menatap bola) pada sebagian besar waktu.',timer:true},
+ {t:'Passing Berpasangan',dur:'8-10 menit',alat:'1 bola per pasangan',org:'Berpasangan, jarak 3-4 meter',
+  steps:['Lakukan 10 chest pass, lalu 10 bounce pass, lalu 10 overhead pass.','Setiap operan diikuti follow-through dan tangkapan dengan dua tangan.','Ulangi sebanyak 3 set dengan istirahat 30 detik.','Setelah satu set, mundur satu langkah untuk menambah tantangan.'],
+  target:'Minimal 7 dari 10 operan tepat sasaran (setinggi dada atau pinggang rekan).'},
+ {t:'Shooting BEEF',dur:'10 menit',alat:'1 bola, ring basket',org:'Individu atau berpasangan bergantian mengambil bola',
+  steps:['Berdiri 1-2 meter dari ring. Ucapkan BEEF dalam hati sebelum menembak.','Lakukan 10 tembakan satu tangan; fokus pada siku dan follow-through.','Jika sudah stabil, mundur satu langkah dan ulangi.','Lakukan 3 set dan catat jumlah tembakan yang masuk.'],
+  target:'Minimal 5 dari 10 tembakan mengenai atau masuk ring dengan bentuk BEEF yang benar.'},
+ {t:'Lay-up Pelan',dur:'10 menit',alat:'1 bola, ring basket',org:'Antrean 3-4 orang di tiap sisi',
+  steps:['Mulai dengan berjalan: kanan - kiri - naik, tanpa dribble.','Tambahkan dribble satu kali, lalu bertahap sampai dribble jogging pelan.','Lakukan 5 kali dari sisi kanan, lalu 5 kali dari sisi kiri.','Ulangi sebanyak 3 set dan perhatikan kaki tumpu.'],
+  target:'Minimal 3 dari 5 percobaan tiap sisi dengan langkah benar dan tanpa travelling.'}
+];
+$('#latihanGrid').innerHTML=LATIHAN.map(function(l,i){
+  var h='<article class="card reveal"><div class="lat-head"><div class="lat-no">'+(i+1)+'</div><h3>'+l.t+'</h3></div>';
+  h+='<div class="meta"><span>⏱ '+l.dur+'</span><span>🔹 '+l.alat+'</span><span>👥 '+l.org+'</span></div><div class="lat-body"><h4>Langkah pelaksanaan</h4><ul>'+l.steps.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>';
+  h+='<div class="target">🎯 Target: '+l.target+'</div>';
+  if(l.timer){
+    h+='<div class="timer"><div class="timer-display" id="tDisp" aria-live="off">05:00</div><div class="timer-now" id="tNow">Tekan Mulai untuk memulai latihan.</div><button type="button" class="btn btn-primary btn-small" id="tStart">Mulai</button><button type="button" class="btn btn-soft btn-small" id="tReset">Atur Ulang</button></div>';
+  }
+  return h+'</div></article>';
+}).join('');
+
+(function(){
+  var disp=$('#tDisp'),now=$('#tNow'),start=$('#tStart'),reset=$('#tReset');
+  if(!disp)return;
+  var phases=['Menit 1: tangan kanan di tempat','Menit 2: tangan kiri di tempat','Menit 3: bergantian kanan-kiri sambil berjalan','Menit 4: dribble rendah setinggi lutut','Menit 5: maju-mundur zig-zag'];
+  var total=300,left=total,iv=null;
+  function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+  function paint(){
+    disp.textContent=fmt(left);
+    if(left===0){now.textContent='Selesai! Kerja bagus 💙';return}
+    if(left===total&&!iv){return}
+    now.textContent=phases[Math.min(4,Math.floor((total-left)/60))];
+  }
+  function stop(){if(iv){clearInterval(iv);iv=null}}
+  start.addEventListener('click',function(){
+    if(iv){stop();start.textContent='Lanjut';return}
+    if(left===0)left=total;
+    start.textContent='Jeda';
+    paint();
+    iv=setInterval(function(){
+      left--;paint();
+      if(left<=0){stop();start.textContent='Mulai'}
+    },1000);
+  });
+  reset.addEventListener('click',function(){
+    stop();left=total;start.textContent='Mulai';disp.textContent=fmt(left);now.textContent='Tekan Mulai untuk memulai latihan.';
+  });
+})();
+
+/* ---------- Kuis ---------- */
+var SOAL=[
+ {q:'Singkatan BEEF pada teknik shooting adalah...',o:['Ball, Energy, Eyes, Follow-through','Balance, Eyes, Elbow, Follow-through','Balance, Energy, Elbow, Finish','Body, Elbow, Eyes, Foot'],a:1,e:'BEEF = Balance (keseimbangan), Eyes (pandangan ke ring), Elbow (siku lurus di bawah bola), Follow-through (lecutan pergelangan tangan).'},
+ {q:'Pada chest pass, bola dilepaskan dari posisi...',o:['Depan dada dengan kedua lengan diluruskan ke arah sasaran','Atas kepala menggunakan satu tangan','Samping pinggul dengan telapak tangan','Belakang punggung dengan ayunan'],a:0,e:'Chest pass dimulai dari depan dada, kemudian kedua lengan diluruskan ke sasaran disertai lecutan pergelangan tangan.'},
+ {q:'Pada bounce pass, bola idealnya dipantulkan pada...',o:['Tepat di depan kaki pengumpan','Tepat di depan kaki penerima','Sekitar dua pertiga jarak menuju penerima','Di belakang penerima'],a:2,e:'Titik pantul sekitar dua pertiga jarak ke penerima membuat bola sampai setinggi pinggang dan mudah ditangkap.'},
+ {q:'Bagian tangan yang digunakan untuk memantulkan bola saat dribbling adalah...',o:['Seluruh telapak tangan','Punggung tangan','Pergelangan tangan saja','Bantalan jari-jari'],a:3,e:'Dribbling dilakukan dengan bantalan jari agar bola lebih mudah dikontrol.'},
+ {q:'Overhead pass paling tepat digunakan untuk...',o:['Menembak dari jarak dekat','Mengumpan jarak jauh atau melewati lawan yang menjaga rendah','Menggiring bola melewati lawan','Menangkap bola pantul'],a:1,e:'Overhead pass dilepas dari atas kepala sehingga cocok untuk operan jauh dan melewati penjagaan rendah.'},
+ {q:'Pada lay-up sisi kanan, kaki tumpu untuk melompat adalah...',o:['Kaki kiri','Kaki kanan','Kedua kaki sejajar','Bebas berganti-ganti'],a:0,e:'Lay-up kanan: langkah kanan, langkah kiri sebagai tumpuan, lutut kanan diangkat, tembak dengan tangan kanan.'},
+ {q:'Sasaran bola pada lay-up yang menggunakan papan pantul adalah...',o:['Tengah-tengah ring','Tiang penyangga papan','Pinggir bawah papan','Sudut atas kotak kecil di papan pantul di atas ring'],a:3,e:'Bola diletakkan lembut pada sudut atas kotak kecil di papan sehingga memantul masuk ke ring.'},
+ {q:'Aturan utama saat melakukan pivot adalah...',o:['Kedua kaki boleh bergeser','Kaki poros diangkat sesekali','Salah satu kaki tetap menempel di lantai sebagai poros','Pemain wajib melompat'],a:2,e:'Kaki poros harus tetap pada titiknya; jika terangkat atau terseret akan terjadi pelanggaran travelling.'},
+ {q:'Tujuan utama pemanasan sebelum bermain bola basket adalah...',o:['Meningkatkan suhu otot dan menyiapkan sendi sehingga risiko cedera berkurang','Membuat tubuh lelah agar latihan cepat selesai','Agar terlihat kompak saja','Menggantikan latihan inti'],a:0,e:'Pemanasan menyiapkan otot, sendi, dan sistem peredaran darah agar tubuh siap dan terlindung dari cedera.'},
+ {q:'Follow-through yang benar pada tembakan adalah...',o:['Tangan ditarik cepat ke dada','Lengan lurus, pergelangan tangan melecut ke bawah, jari mengarah ke ring','Tangan langsung diturunkan tanpa melecut','Siku ditekuk ke samping'],a:1,e:'Follow-through: lengan lurus ke arah ring, pergelangan tangan melecut ke bawah, dan jari menunjuk ke ring.'}
+];
+var form=$('#quizForm'),graded=false;
+form.innerHTML=SOAL.map(function(s,i){
+  return '<fieldset class="question" id="q'+i+'" style="border:3px solid transparent"><legend class="sr-only">Soal '+(i+1)+'</legend>'+
+   '<h3><span class="qn">'+(i+1)+'</span><span>'+s.q+'</span></h3>'+
+   s.o.map(function(t,j){return '<label class="opt" data-i="'+i+'" data-j="'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"><span>'+String.fromCharCode(65+j)+'. '+t+'</span></label>'}).join('')+
+   '<div class="explain" id="ex'+i+'"><strong>Pembahasan:</strong> '+s.e+'</div></fieldset>';
+}).join('');
+function answered(){return SOAL.filter(function(s,i){return form.querySelector('input[name="q'+i+'"]:checked')}).length}
+function updProg(){
+  var n=answered();$('#qCount').textContent=n+'/10 terjawab';$('#qBar').style.width=(n*10)+'%';
+}
+form.addEventListener('change',function(e){
+  if(graded)return;
+  var i=e.target.name.replace('q','');
+  $$('.opt[data-i="'+i+'"]',form).forEach(function(o){o.classList.toggle('chosen',o.querySelector('input').checked)});
+  $('#q'+i).classList.remove('missing');$('#q'+i).style.borderColor='transparent';
+  $('#quizMsg').textContent='';
+  updProg();
+});
+$('#btnCheck').addEventListener('click',function(){
+  if(graded)return;
+  var msg=$('#quizMsg'),first=null,missing=0;
+  SOAL.forEach(function(s,i){
+    var f=$('#q'+i);
+    if(!form.querySelector('input[name="q'+i+'"]:checked')){missing++;f.style.borderColor='var(--rose-d)';if(!first)first=f}
+  });
+  if(missing){
+    msg.textContent='Masih ada '+missing+' soal yang belum dijawab. Lengkapi dulu ya!';
+    first.scrollIntoView({behavior:'smooth',block:'center'});return;
+  }
+  var right=0;
+  SOAL.forEach(function(s,i){
+    var sel=parseInt(form.querySelector('input[name="q'+i+'"]:checked').value,10);
+    if(sel===s.a)right++;
+    $$('.opt[data-i="'+i+'"]',form).forEach(function(o){
+      var j=parseInt(o.getAttribute('data-j'),10);
+      o.classList.remove('chosen');
+      if(j===s.a)o.classList.add('correct');
+      else if(j===sel)o.classList.add('wrong');
+      o.querySelector('input').disabled=true;
+    });
+    $('#ex'+i).classList.add('show');
+  });
+  graded=true;
+  var sc=right*10;
+  $('#scoreNum').textContent=sc;$('#scoreRight').textContent=right;
+  var t=sc>=90?'Luar biasa! Pemahamanmu sangat baik. Lanjutkan dengan praktik langsung di lapangan.':
+        sc>=70?'Bagus! Kamu sudah memahami sebagian besar materi. Baca pembahasan untuk menyempurnakan.':
+        sc>=50?'Cukup baik. Ulangi materi yang masih keliru, lalu coba kuis lagi.':
+        'Tetap semangat! Pelajari kembali materi dan latihan, lalu ulangi kuis.';
+  $('#scoreText').textContent=t;
+  var card=$('#scoreCard');card.classList.add('show');card.scrollIntoView({behavior:'smooth',block:'center'});
+  msg.textContent='';
+});
+$('#btnReset').addEventListener('click',function(){
+  graded=false;form.reset();
+  $$('.opt',form).forEach(function(o){o.classList.remove('chosen','correct','wrong');o.querySelector('input').disabled=false});
+  $$('.explain',form).forEach(function(x){x.classList.remove('show')});
+  $$('.question',form).forEach(function(q){q.style.borderColor='transparent'});
+  $('#scoreCard').classList.remove('show');$('#quizMsg').textContent='';
+  updProg();
+  $('#kuis').scrollIntoView({behavior:'smooth'});
+});
+
+/* ---------- Checklist ---------- */
+var CHECK=[
+ {g:'Persiapan',i:['Saya melakukan pemanasan dan pendinginan dengan urutan yang benar.','Saya memahami aturan keselamatan latihan.']},
+ {g:'Passing',i:['Saya dapat melakukan chest pass dengan tepat sasaran.','Saya dapat melakukan bounce pass dengan titik pantul yang tepat.','Saya dapat melakukan overhead pass dengan jarak yang sesuai.']},
+ {g:'Dribbling',i:['Saya dapat dribble dengan tangan kanan menggunakan bantalan jari.','Saya dapat dribble dengan tangan kiri sambil menjaga kepala tegak.']},
+ {g:'Shooting',i:['Saya dapat menyebutkan dan menerapkan rumus BEEF.']},
+ {g:'Lay-up',i:['Saya dapat melakukan lay-up sisi kanan dengan langkah yang benar.','Saya dapat melakukan lay-up sisi kiri dengan langkah yang benar.']},
+ {g:'Pivot & Footwork',i:['Saya dapat melakukan pivot tanpa menggeser kaki poros.']}
+];
+var checked=store.get('bsl_check',[]),ids=0,totalChk=0;
+$('#checklistBox').innerHTML=CHECK.map(function(g){
+  return '<div class="check-group"><h4>'+g.g+'</h4>'+g.i.map(function(t){
+    var id='c'+(ids++);totalChk++;
+    return '<label class="check-item"><input type="checkbox" id="'+id+'" '+(checked.indexOf(id)>-1?'checked':'')+'><span>'+t+'</span></label>';
+  }).join('')+'</div>';
+}).join('');
+function updCheck(){
+  var boxes=$$('#checklistBox input'),n=boxes.filter(function(b){return b.checked}).length;
+  $('#chkText').textContent=n+' dari '+totalChk+' keterampilan tercapai';
+  $('#chkBar').style.width=Math.round(n/totalChk*100)+'%';
+  store.set('bsl_check',boxes.filter(function(b){return b.checked}).map(function(b){return b.id}));
+}
+$('#checklistBox').addEventListener('change',updCheck);
+$('#chkReset').addEventListener('click',function(){$$('#checklistBox input').forEach(function(b){b.checked=false});updCheck()});
+updCheck();
+
+/* ---------- Refleksi ---------- */
+var refForm=$('#refForm'),refRes=$('#refResult'),refDl=$('#refDownload');
+var FIELDS=[['nama','Nama','rNama'],['kelas','Kelas / Asal Sekolah','rKelas'],['baru','Hal baru yang saya pelajari','rBaru'],['sulit','Kesulitan yang saya alami','rSulit'],['rencana','Rencana perbaikan saya','rRencana']];
+function getRating(){var r=refForm.querySelector('input[name="rating"]:checked');return r?r.value:''}
+function showRef(d){
+  refRes.innerHTML='';
+  var h=document.createElement('h4');h.textContent='Ringkasan Refleksimu 💙';refRes.appendChild(h);
+  var dl=document.createElement('dl');
+  FIELDS.forEach(function(f){
+    var dt=document.createElement('dt');dt.textContent=f[1];
+    var dd=document.createElement('dd');dd.textContent=d[f[0]]||'-';
+    dl.appendChild(dt);dl.appendChild(dd);
+  });
+  var dt=document.createElement('dt');dt.textContent='Tingkat percaya diri';
+  var dd=document.createElement('dd');dd.textContent=d.rating?d.rating+' dari 5':'-';
+  dl.appendChild(dt);dl.appendChild(dd);
+  refRes.appendChild(dl);refRes.classList.add('show');refDl.disabled=false;
+}
+function readRef(){
+  var d={};FIELDS.forEach(function(f){d[f[0]]=$('#'+f[2]).value.trim()});d.rating=getRating();return d;
+}
+refForm.addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=readRef();store.set('bsl_ref',d);showRef(d);
+  refRes.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+refDl.addEventListener('click',function(){
+  var d=store.get('bsl_ref',readRef());
+  var txt='REFLEKSI PEMBELAJARAN - Basketball Skill Lab\n\n';
+  FIELDS.forEach(function(f){txt+=f[1]+':\n'+(d[f[0]]||'-')+'\n\n'});
+  txt+='Tingkat percaya diri: '+(d.rating?d.rating+' dari 5':'-')+'\n';
+  var blob=new Blob([txt],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='Refleksi-Basketball-Skill-Lab.txt';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href)},500);
+});
+$('#refClear').addEventListener('click',function(){
+  refForm.reset();store.set('bsl_ref',null);refRes.classList.remove('show');refRes.innerHTML='';refDl.disabled=true;
+});
+(function(){
+  var d=store.get('bsl_ref',null);
+  if(!d)return;
+  FIELDS.forEach(function(f){$('#'+f[2]).value=d[f[0]]||''});
+  if(d.rating){var r=refForm.querySelector('input[name="rating"][value="'+d.rating+'"]');if(r)r.checked=true}
+  showRef(d);
+})();
+
+/* ---------- Efek muncul & menu aktif ---------- */
+var rv=$$('.reveal');
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.08});
+  rv.forEach(function(el){io.observe(el)});
+  var links=$$('#menu a'),secs=links.map(function(a){return $(a.getAttribute('href'))});
+  var so=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(en.isIntersecting){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id)})}
+  })},{rootMargin:'-40% 0px -55% 0px'});
+  secs.forEach(function(s){if(s)so.observe(s)});
+}else{rv.forEach(function(el){el.classList.add('in')})}
+})();
+</script>
+</body>
+</html>
