@@ -392,7 +392,7 @@ footer .by strong{color:#fff}
       <p>Tempel tautan YouTube pada kolom yang tersedia untuk menampilkan video demonstrasi setiap teknik.</p>
     </div>
     <div class="note-box reveal">
-      💙 Format tautan yang didukung: <strong>youtube.com/watch?v=...</strong>, <strong>youtu.be/...</strong>, <strong>youtube.com/shorts/...</strong>, atau <strong>youtube.com/embed/...</strong>. Tautan tersimpan otomatis di peramban ini.
+      💙 Video untuk setiap teknik sudah disiapkan. Anda tetap bisa mengganti tautannya; perubahan tersimpan hanya di peramban ini.
     </div>
     <div class="grid video-grid" id="videoGrid"></div>
   </div>
@@ -1015,11 +1015,11 @@ activate(0);
 
 /* ---------- Video ---------- */
 var VIDEOS=[
-  {id:'passing',t:'Passing (Chest, Bounce, Overhead)'},
-  {id:'dribbling',t:'Dribbling'},
-  {id:'shooting',t:'Shooting dengan Rumus BEEF'},
-  {id:'layup',t:'Lay-up Kanan & Kiri'},
-  {id:'pivot',t:'Pivot & Footwork'}
+  {id:'passing',t:'Passing (Chest, Bounce, Overhead)',url:'https://youtu.be/sKd6aAN8CeY'},
+  {id:'dribbling',t:'Dribbling',url:'https://youtu.be/7oIruC7gva8'},
+  {id:'shooting',t:'Shooting dengan Rumus BEEF',url:'https://youtu.be/SyvuSxCyfi0'},
+  {id:'layup',t:'Lay-up Kanan & Kiri',url:'https://youtu.be/q4IqeXob_qg'},
+  {id:'pivot',t:'Pivot & Footwork',url:'https://youtu.be/csHZsLnD_do'}
 ];
 function ytId(u){
   var m=String(u||'').trim().match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/);
@@ -1062,7 +1062,10 @@ vg.addEventListener('click',function(e){
 vg.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();var id=e.target.id.replace('vi-','');showVideo(id,e.target.value)}
 });
-VIDEOS.forEach(function(v){if(savedVideos[v.id]){$('#vi-'+v.id).value=savedVideos[v.id];showVideo(v.id,savedVideos[v.id],true)}});
+VIDEOS.forEach(function(v){
+  var url=savedVideos[v.id]||v.url;
+  if(url){$('#vi-'+v.id).value=url;showVideo(v.id,url,true)}
+});
 
 /* ---------- Latihan ---------- */
 var LATIHAN=[
