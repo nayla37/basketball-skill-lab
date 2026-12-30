@@ -1,2 +1,2 @@
-# basketball-skill-lab
-Basketball Skill Lab - media pembelajaran bola basket untuk pemula
+# Media Pembelajaran Bola Basket
+Media pembelajaran teknik dasar bola basket untuk pemula, dilengkapi materi, kuis, refleksi, dan pengumpulan jawaban melalui GitHub Issues.
