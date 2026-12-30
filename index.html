@@ -248,6 +248,19 @@ form input[type=text]:focus,form textarea:focus{outline:none;border-color:var(--
 .answer-item .answer-meta{color:var(--muted);font-size:.86rem;margin-bottom:10px}
 .answer-item pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;color:var(--ink);max-height:260px;overflow:auto}
 .answer-empty{text-align:center;color:var(--muted);background:#fff;border:3px dashed var(--sky-300);border-radius:var(--r-sm);padding:24px}
+.admin-login{max-width:520px;margin:0 auto 18px;background:#fff;border:3px solid var(--sky-200);border-radius:var(--r);padding:22px}
+.admin-login h3{margin-bottom:12px}
+.admin-login .login-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.admin-login input,.evaluator-form input,.evaluator-form textarea,.evaluator-form select{width:100%;font:inherit;padding:11px 14px;border-radius:14px;border:3px solid var(--sky-200);background:var(--sky-50);color:var(--ink)}
+.admin-login input{margin:7px 0}
+.admin-login input:focus,.evaluator-form input:focus,.evaluator-form textarea:focus,.evaluator-form select:focus{outline:none;border-color:var(--sky-500);background:#fff}
+.admin-status{font-weight:800;text-align:center;margin:10px 0 16px;color:var(--mint-d)}
+.evaluator-form{max-width:760px;margin:0 auto 20px;background:#fff;border:3px solid var(--sky-200);border-radius:var(--r);padding:22px}
+.evaluator-form h3{margin-bottom:12px}
+.evaluator-form label{display:block;font-weight:800;margin:10px 0 5px}
+.evaluator-form textarea{resize:vertical}
+.evaluator-form .form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.admin-content[hidden]{display:none}
 
 /* Pustaka */
 .refs{max-width:820px;margin:0 auto;list-style:none;counter-reset:r}
@@ -556,12 +569,53 @@ footer .by strong{color:#fff}
     <div class="sec-head reveal">
       <span class="pill">08 · JAWABAN PENGUNJUNG</span>
       <h2>Data Kuis &amp; Refleksi</h2>
-      <p>Jawaban dikirim sebagai issue ke repository. Sebagai pemilik repository, Nayla dapat membuka, meninjau, memberi komentar, atau menutup setiap jawaban.</p>
+      <p>Nayla sebagai pemilik dapat masuk untuk melihat jawaban. Penguji 1 dan Penguji 2 dapat mengirim hasil uji coba tanpa login.</p>
     </div>
-    <div class="answer-box reveal">
+    <form class="evaluator-form reveal" id="evaluatorForm" novalidate>
+      <h3>🧪 Form Penguji 1 / Penguji 2</h3>
+      <label for="evaluatorName">Nama penguji</label>
+      <input type="text" id="evaluatorName" placeholder="Tuliskan nama Anda" autocomplete="name">
+      <label for="evaluatorRole">Peran</label>
+      <select id="evaluatorRole">
+        <option value="Penguji 1">Penguji 1</option>
+        <option value="Penguji 2">Penguji 2</option>
+      </select>
+      <label for="evaluatorStatus">Status uji coba</label>
+      <select id="evaluatorStatus">
+        <option value="Berhasil">Berhasil</option>
+        <option value="Sebagian berhasil">Sebagian berhasil</option>
+        <option value="Belum berhasil">Belum berhasil</option>
+      </select>
+      <label for="evaluatorGood">Yang sudah baik</label>
+      <textarea id="evaluatorGood" rows="3" placeholder="Bagian yang berhasil dan mudah digunakan"></textarea>
+      <label for="evaluatorWeak">Kekurangan / masalah yang ditemukan</label>
+      <textarea id="evaluatorWeak" rows="3" placeholder="Kesulitan, bug, atau kekurangan yang ditemukan"></textarea>
+      <label for="evaluatorSuggestion">Saran perbaikan</label>
+      <textarea id="evaluatorSuggestion" rows="3" placeholder="Saran untuk meningkatkan website"></textarea>
+      <div class="form-actions">
+        <button class="btn btn-primary btn-small" type="submit">Kirim Hasil Penguji 💙</button>
+      </div>
+      <p class="hint" id="evaluatorMsg"></p>
+    </form>
+
+    <div class="admin-login reveal" id="adminLogin">
+      <h3>🔐 Login Pemilik Website</h3>
+      <label class="sr-only" for="adminEmail">Email pemilik</label>
+      <input type="email" id="adminEmail" placeholder="Email Nayla" autocomplete="email">
+      <label class="sr-only" for="adminPassword">Kata sandi pemilik</label>
+      <input type="password" id="adminPassword" placeholder="Kata sandi" autocomplete="current-password">
+      <div class="login-actions">
+        <button class="btn btn-primary btn-small" type="button" id="adminLoginBtn">Masuk sebagai Nayla</button>
+      </div>
+      <p class="hint" id="adminLoginMsg"></p>
+    </div>
+
+    <div class="answer-box admin-content" id="adminContent" hidden>
+      <div class="admin-status" id="adminStatus">Dashboard Pemilik — Nayla Assiffa Sopyani</div>
       <div class="answer-actions">
         <button class="btn btn-soft btn-small" type="button" id="answerRefresh">Muat Ulang Jawaban ↻</button>
-        <a class="btn btn-primary btn-small" href="https://github.com/nayla37/basketball-skill-lab/issues" target="_blank" rel="noopener">Buka Panel Admin GitHub</a>
+        <a class="btn btn-primary btn-small" href="https://github.com/nayla37/basketball-skill-lab/issues" target="_blank" rel="noopener">Kelola Jawaban di GitHub</a>
+        <button class="btn btn-soft btn-small" type="button" id="adminLogout">Keluar</button>
       </div>
       <div class="answer-list" id="answerList" aria-live="polite">
         <div class="answer-empty">Memuat jawaban pengunjung...</div>
@@ -902,6 +956,26 @@ function openAnswerIssue(title,body,label){
   url+='&labels='+encodeURIComponent(label);
   url+='&body='+encodeURIComponent(body);
   window.open(url,'_blank','noopener,noreferrer');
+}
+
+async function sha256(text){
+  var bytes=new TextEncoder().encode(text);
+  var digest=await crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(digest)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
+}
+
+function showAdmin(){
+  $('#adminLogin').hidden=true;
+  $('#adminContent').hidden=false;
+  loadAnswerIssues();
+}
+
+function hideAdmin(){
+  store.set('bsl_owner_session',null);
+  $('#adminLogin').hidden=false;
+  $('#adminContent').hidden=true;
+  $('#adminPassword').value='';
+  $('#adminLoginMsg').textContent='';
 }
 
 function loadAnswerIssues(){
@@ -1366,7 +1440,57 @@ $('#refClear').addEventListener('click',function(){
 
 /* ---------- Dashboard jawaban ---------- */
 $('#answerRefresh').addEventListener('click',loadAnswerIssues);
-loadAnswerIssues();
+$('#adminLogout').addEventListener('click',hideAdmin);
+$('#adminLoginBtn').addEventListener('click',async function(){
+  var email=$('#adminEmail').value.trim().toLowerCase();
+  var password=$('#adminPassword').value;
+  var msg=$('#adminLoginMsg');
+  if(email!== 'nayla.assiffas@gmail.com'){
+    msg.textContent='Email pemilik tidak sesuai.';
+    msg.className='hint error';
+    return;
+  }
+  var hash=await sha256(password);
+  if(hash!=='134089b8bd3403c4803a29592d461acd2c8f80b84db00c681b3a05bebc7702bd'){
+    msg.textContent='Kata sandi pemilik tidak sesuai.';
+    msg.className='hint error';
+    return;
+  }
+  store.set('bsl_owner_session','nayla-assiffa-sopyani');
+  msg.textContent='';
+  showAdmin();
+});
+$('#adminPassword').addEventListener('keydown',function(e){
+  if(e.key==='Enter'){e.preventDefault();$('#adminLoginBtn').click()}
+});
+$('#evaluatorForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=$('#evaluatorName').value.trim();
+  var role=$('#evaluatorRole').value;
+  var status=$('#evaluatorStatus').value;
+  var good=$('#evaluatorGood').value.trim();
+  var weak=$('#evaluatorWeak').value.trim();
+  var suggestion=$('#evaluatorSuggestion').value.trim();
+  var msg=$('#evaluatorMsg');
+  if(!name||!good||!weak||!suggestion){
+    msg.textContent='Lengkapi nama, yang baik, kekurangan, dan saran.';
+    msg.className='hint error';
+    return;
+  }
+  var body='HASIL UJI COBA WEBSITE\n\n';
+  body+='Nama: '+name+'\n';
+  body+='Peran: '+role+'\n';
+  body+='Status: '+status+'\n\n';
+  body+='Yang sudah baik:\n'+good+'\n\n';
+  body+='Kekurangan / masalah:\n'+weak+'\n\n';
+  body+='Saran perbaikan:\n'+suggestion+'\n';
+  openAnswerIssue(role+' - '+name+' - '+status,body,'jawaban-web');
+  msg.textContent='Form penguji dibuka untuk dikirim sebagai issue. Jika diminta login GitHub, gunakan akun GitHub penguji atau laporkan kembali kepada Nayla.';
+  msg.className='hint';
+});
+if(store.get('bsl_owner_session',null)==='nayla-assiffa-sopyani'){
+  showAdmin();
+}
 
 /* ---------- Efek muncul & menu aktif ---------- */
 var rv=$$('.reveal');
