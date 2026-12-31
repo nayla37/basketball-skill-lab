@@ -251,9 +251,9 @@ form input[type=text]:focus,form textarea:focus{outline:none;border-color:var(--
 .admin-login{max-width:520px;margin:0 auto 18px;background:#fff;border:3px solid var(--sky-200);border-radius:var(--r);padding:22px}
 .admin-login h3{margin-bottom:12px}
 .admin-login .login-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.admin-login input,.evaluator-form input,.evaluator-form textarea,.evaluator-form select{width:100%;font:inherit;padding:11px 14px;border-radius:14px;border:3px solid var(--sky-200);background:var(--sky-50);color:var(--ink)}
+.admin-login input,.evaluator-form input:not([type=checkbox]),.evaluator-form textarea,.evaluator-form select{width:100%;font:inherit;padding:11px 14px;border-radius:14px;border:3px solid var(--sky-200);background:var(--sky-50);color:var(--ink)}
 .admin-login input{margin:7px 0}
-.admin-login input:focus,.evaluator-form input:focus,.evaluator-form textarea:focus,.evaluator-form select:focus{outline:none;border-color:var(--sky-500);background:#fff}
+.admin-login input:focus,.evaluator-form input:not([type=checkbox]):focus,.evaluator-form textarea:focus,.evaluator-form select:focus{outline:none;border-color:var(--sky-500);background:#fff}
 .admin-status{font-weight:800;text-align:center;margin:10px 0 16px;color:var(--mint-d)}
 .evaluator-form{max-width:760px;margin:0 auto 20px;background:#fff;border:3px solid var(--sky-200);border-radius:var(--r);padding:22px}
 .evaluator-form h3{margin-bottom:12px}
@@ -505,7 +505,10 @@ footer .by strong{color:#fff}
         <div class="score-num"><span id="scoreNum">0</span><small> / 100</small></div>
         <p><strong id="scoreRight">0</strong> dari 10 soal dijawab benar.</p>
         <p id="scoreText"></p>
+        <label for="quizName">Nama (opsional)</label>
+        <input type="text" id="quizName" maxlength="100" placeholder="Nama peserta">
         <button class="btn btn-primary btn-small" type="button" id="sendQuizAnswer">Kirim Jawaban ke Pemilik</button>
+        <p class="hint" id="quizSendMsg" aria-live="polite"></p>
       </div>
     </div>
   </div>
@@ -569,7 +572,7 @@ footer .by strong{color:#fff}
     <div class="sec-head reveal">
       <span class="pill">08 · JAWABAN PENGUNJUNG</span>
       <h2>Data Kuis &amp; Refleksi</h2>
-      <p>Nayla sebagai pemilik dapat masuk untuk melihat jawaban. Penguji 1 dan Penguji 2 dapat mengirim hasil uji coba tanpa login.</p>
+      <p>Nayla sebagai pemilik dapat masuk untuk melihat jawaban. Penguji 1 dan Penguji 2 dapat mengirim hasil uji coba tanpa login. Kiriman disimpan secara privat di Supabase dan tidak ditampilkan ke pengunjung lain.</p>
     </div>
     <form class="evaluator-form reveal" id="evaluatorForm" novalidate>
       <h3>🧪 Form Penguji 1 / Penguji 2</h3>
@@ -592,6 +595,7 @@ footer .by strong{color:#fff}
       <textarea id="evaluatorWeak" rows="3" placeholder="Kesulitan, bug, atau kekurangan yang ditemukan"></textarea>
       <label for="evaluatorSuggestion">Saran perbaikan</label>
       <textarea id="evaluatorSuggestion" rows="3" placeholder="Saran untuk meningkatkan website"></textarea>
+      <label class="check-item"><input type="checkbox" id="evaluatorConsent"><span>Saya setuju nama dan masukan ini disimpan secara privat untuk evaluasi tugas.</span></label>
       <div class="form-actions">
         <button class="btn btn-primary btn-small" type="submit">Kirim Hasil Penguji 💙</button>
       </div>
@@ -614,7 +618,6 @@ footer .by strong{color:#fff}
       <div class="admin-status" id="adminStatus">Dashboard Pemilik — Nayla Assiffa Sopyani</div>
       <div class="answer-actions">
         <button class="btn btn-soft btn-small" type="button" id="answerRefresh">Muat Ulang Jawaban ↻</button>
-        <a class="btn btn-primary btn-small" href="https://github.com/nayla37/basketball-skill-lab/issues" target="_blank" rel="noopener">Kelola Jawaban di GitHub</a>
         <button class="btn btn-soft btn-small" type="button" id="adminLogout">Keluar</button>
       </div>
       <div class="answer-list" id="answerList" aria-live="polite">
@@ -950,54 +953,111 @@ var store={
   set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 };
 
-function openAnswerIssue(title,body,label){
-  var url='https://github.com/nayla37/basketball-skill-lab/issues/new';
-  url+='?title='+encodeURIComponent(title);
-  url+='&labels='+encodeURIComponent(label);
-  url+='&body='+encodeURIComponent(body);
-  window.open(url,'_blank','noopener,noreferrer');
+var SUPABASE_URL='https://lggdoekxtwouozzddwzs.supabase.co';
+var SUPABASE_PUBLISHABLE_KEY='sb_publishable_o_7vPQBJADAs6LeiFE12Xg_eFJ7u4uH';
+var ownerSession=null;
+
+async function supabaseRequest(path,options,authenticated){
+  options=options||{};
+  var headers=Object.assign({
+    'apikey':SUPABASE_PUBLISHABLE_KEY,
+    'Content-Type':'application/json'
+  },options.headers||{});
+  if(authenticated){
+    if(!ownerSession)throw new Error('Silakan login kembali sebagai pemilik.');
+    headers.Authorization='Bearer '+ownerSession.access_token;
+  }else{
+    headers.Authorization='Bearer '+SUPABASE_PUBLISHABLE_KEY;
+  }
+  var response=await fetch(SUPABASE_URL+path,Object.assign({},options,{headers:headers}));
+  if(!response.ok){
+    var message='Permintaan ke Supabase gagal ('+response.status+').';
+    try{
+      var error=await response.json();
+      message=error.msg||error.message||error.error_description||message;
+    }catch(e){}
+    throw new Error(message);
+  }
+  if(response.status===204)return null;
+  var responseText=await response.text();
+  return responseText?JSON.parse(responseText):null;
 }
 
-async function sha256(text){
-  var bytes=new TextEncoder().encode(text);
-  var digest=await crypto.subtle.digest('SHA-256',bytes);
-  return Array.from(new Uint8Array(digest)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
+async function submitEntry(entry){
+  await supabaseRequest('/rest/v1/learning_submissions',{
+    method:'POST',
+    headers:{'Prefer':'return=minimal'},
+    body:JSON.stringify(entry)
+  },false);
+}
+
+function setMessage(el,message,isError){
+  el.textContent=message;
+  el.className=isError?'hint error':'hint';
 }
 
 function showAdmin(){
   $('#adminLogin').hidden=true;
   $('#adminContent').hidden=false;
-  loadAnswerIssues();
+  loadSubmissions();
 }
 
 function hideAdmin(){
-  store.set('bsl_owner_session',null);
+  ownerSession=null;
   $('#adminLogin').hidden=false;
   $('#adminContent').hidden=true;
   $('#adminPassword').value='';
   $('#adminLoginMsg').textContent='';
 }
 
-function loadAnswerIssues(){
-  var list=$('#answerList');if(!list)return;
-  list.innerHTML='<div class="answer-empty">Memuat jawaban pengunjung...</div>';
-  fetch('https://api.github.com/repos/nayla37/basketball-skill-lab/issues?labels=jawaban-web&state=open&per_page=30',{
-    headers:{'Accept':'application/vnd.github+json'}
-  }).then(function(r){
-    if(!r.ok)throw new Error('Tidak dapat memuat data');
-    return r.json();
-  }).then(function(items){
-    if(!items.length){list.innerHTML='<div class="answer-empty">Belum ada jawaban pengunjung.</div>';return}
-    list.innerHTML=items.map(function(issue){
-      var body=(issue.body||'(Tidak ada isi)').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-      var date=new Date(issue.created_at).toLocaleString('id-ID');
-      return '<article class="answer-item"><h3>'+issue.title.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</h3>'+
-        '<div class="answer-meta">'+date+' · #'+issue.number+'</div><pre>'+body+'</pre>'+
-        '<a class="btn btn-soft btn-small" href="'+issue.html_url+'" target="_blank" rel="noopener">Buka Jawaban</a></article>';
-    }).join('');
-  }).catch(function(){
-    list.innerHTML='<div class="answer-empty">Jawaban belum dapat dimuat. Gunakan <a href="https://github.com/nayla37/basketball-skill-lab/issues" target="_blank" rel="noopener">Panel Admin GitHub</a>.</div>';
-  });
+function appendAnswerField(parent,label,value){
+  var section=document.createElement('p');
+  var strong=document.createElement('strong');
+  strong.textContent=label+': ';
+  section.appendChild(strong);
+  section.appendChild(document.createTextNode(value||'-'));
+  parent.appendChild(section);
+}
+
+async function loadSubmissions(){
+  var list=$('#answerList');
+  list.innerHTML='<div class="answer-empty">Memuat jawaban...</div>';
+  try{
+    var rows=await supabaseRequest('/rest/v1/learning_submissions?select=*&order=created_at.desc&limit=100',{},true);
+    if(!rows.length){
+      list.innerHTML='<div class="answer-empty">Belum ada jawaban yang dikirim.</div>';
+      return;
+    }
+    list.replaceChildren();
+    rows.forEach(function(row){
+      var article=document.createElement('article');
+      article.className='answer-item';
+      var heading=document.createElement('h3');
+      heading.textContent=row.entry_type==='examiner'?(row.role+' — '+row.respondent_name):
+        row.entry_type==='quiz'?'Hasil kuis'+(row.respondent_name?' — '+row.respondent_name:''):
+        'Refleksi'+(row.respondent_name?' — '+row.respondent_name:'');
+      article.appendChild(heading);
+      var date=document.createElement('div');
+      date.className='answer-meta';
+      date.textContent=new Date(row.created_at).toLocaleString('id-ID');
+      article.appendChild(date);
+      if(row.status)appendAnswerField(article,'Status',row.status);
+      if(row.score!==null)appendAnswerField(article,'Nilai',row.score+'/100');
+      if(row.positives)appendAnswerField(article,'Yang sudah baik',row.positives);
+      if(row.issues)appendAnswerField(article,'Kekurangan / masalah',row.issues);
+      if(row.suggestions)appendAnswerField(article,'Saran',row.suggestions);
+      var details=document.createElement('pre');
+      details.textContent=JSON.stringify(row.details,null,2);
+      article.appendChild(details);
+      list.appendChild(article);
+    });
+  }catch(error){
+    list.innerHTML='';
+    var message=document.createElement('div');
+    message.className='answer-empty';
+    message.textContent='Gagal memuat jawaban: '+error.message;
+    list.appendChild(message);
+  }
 }
 
 /* ---------- Navigasi ---------- */
@@ -1339,13 +1399,20 @@ $('#sendQuizAnswer').addEventListener('click',function(){
   var answers=SOAL.map(function(s,i){
     var chosen=form.querySelector('input[name="q'+i+'"]:checked');
     var n=chosen?parseInt(chosen.value,10):-1;
-    return 'Soal '+(i+1)+': '+(n>=0?String.fromCharCode(65+n)+'. '+s.o[n]:'-')+(n===s.a?' (Benar)':' (Jawaban benar: '+String.fromCharCode(65+s.a)+'. '+s.o[s.a]+')');
-  }).join('\n');
-  openAnswerIssue(
-    'Jawaban kuis - '+right+'/10 benar',
-    'HASIL KUIS\nNama: belum diisi (boleh ditulis kembali saat membuat issue)\nNilai: '+score+'/100\nBenar: '+right+'/10\n\n'+answers,
-    'jawaban-web'
-  );
+    return {question:s.q,answer:n>=0?s.o[n]:'',correct:n===s.a,correctAnswer:s.o[s.a]};
+  });
+  var button=this,msg=$('#quizSendMsg');
+  button.disabled=true;
+  submitEntry({
+    entry_type:'quiz',
+    respondent_name:$('#quizName').value.trim(),
+    score:score,
+    details:{correct:right,total:SOAL.length,answers:answers}
+  }).then(function(){
+    setMessage(msg,'Jawaban kuis berhasil dikirim kepada pemilik.',false);
+  }).catch(function(error){
+    setMessage(msg,'Jawaban gagal dikirim: '+error.message,true);
+  }).finally(function(){button.disabled=false});
 });
 $('#btnReset').addEventListener('click',function(){
   graded=false;form.reset();
@@ -1422,10 +1489,21 @@ refDl.addEventListener('click',function(){
 });
 refSend.addEventListener('click',function(){
   var d=readRef();
-  var body='REFLEKSI PEMBELAJARAN\n\n';
-  FIELDS.forEach(function(f){body+=f[1]+':\n'+(d[f[0]]||'-')+'\n\n'});
-  body+='Tingkat percaya diri: '+(d.rating?d.rating+' dari 5':'-')+'\n';
-  openAnswerIssue('Refleksi - '+(d.nama||'Pengunjung'),body,'jawaban-web');
+  var button=this,msg=$('#refResult');
+  button.disabled=true;
+  submitEntry({
+    entry_type:'reflection',
+    respondent_name:d.nama,
+    details:{kelas:d.kelas,halBaru:d.baru,kesulitan:d.sulit,rencana:d.rencana,rating:d.rating}
+  }).then(function(){
+    var note=document.createElement('p');
+    note.textContent='Refleksi berhasil dikirim kepada pemilik.';
+    msg.appendChild(note);
+  }).catch(function(error){
+    var note=document.createElement('p');
+    note.textContent='Refleksi gagal dikirim: '+error.message;
+    msg.appendChild(note);
+  }).finally(function(){button.disabled=false});
 });
 $('#refClear').addEventListener('click',function(){
   refForm.reset();store.set('bsl_ref',null);refRes.classList.remove('show');refRes.innerHTML='';refDl.disabled=true;refSend.disabled=true;
@@ -1439,26 +1517,35 @@ $('#refClear').addEventListener('click',function(){
 })();
 
 /* ---------- Dashboard jawaban ---------- */
-$('#answerRefresh').addEventListener('click',loadAnswerIssues);
+$('#answerRefresh').addEventListener('click',loadSubmissions);
 $('#adminLogout').addEventListener('click',hideAdmin);
 $('#adminLoginBtn').addEventListener('click',async function(){
   var email=$('#adminEmail').value.trim().toLowerCase();
   var password=$('#adminPassword').value;
   var msg=$('#adminLoginMsg');
-  if(email!== 'nayla.assiffas@gmail.com'){
-    msg.textContent='Email pemilik tidak sesuai.';
-    msg.className='hint error';
+  if(!email||!password){
+    setMessage(msg,'Masukkan email dan kata sandi pemilik.',true);
     return;
   }
-  var hash=await sha256(password);
-  if(hash!=='134089b8bd3403c4803a29592d461acd2c8f80b84db00c681b3a05bebc7702bd'){
-    msg.textContent='Kata sandi pemilik tidak sesuai.';
-    msg.className='hint error';
-    return;
+  this.disabled=true;
+  try{
+    ownerSession=await supabaseRequest('/auth/v1/token?grant_type=password',{
+      method:'POST',
+      body:JSON.stringify({email:email,password:password})
+    },false);
+    if(!ownerSession.user||ownerSession.user.email.toLowerCase()!=='nayla.assiffas@gmail.com'){
+      ownerSession=null;
+      throw new Error('Akun ini bukan akun pemilik website.');
+    }
+    $('#adminPassword').value='';
+    setMessage(msg,'',false);
+    showAdmin();
+  }catch(error){
+    ownerSession=null;
+    setMessage(msg,'Login gagal: '+error.message,true);
+  }finally{
+    this.disabled=false;
   }
-  store.set('bsl_owner_session','nayla-assiffa-sopyani');
-  msg.textContent='';
-  showAdmin();
 });
 $('#adminPassword').addEventListener('keydown',function(e){
   if(e.key==='Enter'){e.preventDefault();$('#adminLoginBtn').click()}
@@ -1471,26 +1558,30 @@ $('#evaluatorForm').addEventListener('submit',function(e){
   var good=$('#evaluatorGood').value.trim();
   var weak=$('#evaluatorWeak').value.trim();
   var suggestion=$('#evaluatorSuggestion').value.trim();
+  var consent=$('#evaluatorConsent').checked;
   var msg=$('#evaluatorMsg');
-  if(!name||!good||!weak||!suggestion){
-    msg.textContent='Lengkapi nama, yang baik, kekurangan, dan saran.';
+  if(!name||!good||!weak||!suggestion||!consent){
+    msg.textContent='Lengkapi semua penilaian dan setujui penyimpanan nama serta masukan.';
     msg.className='hint error';
     return;
   }
-  var body='HASIL UJI COBA WEBSITE\n\n';
-  body+='Nama: '+name+'\n';
-  body+='Peran: '+role+'\n';
-  body+='Status: '+status+'\n\n';
-  body+='Yang sudah baik:\n'+good+'\n\n';
-  body+='Kekurangan / masalah:\n'+weak+'\n\n';
-  body+='Saran perbaikan:\n'+suggestion+'\n';
-  openAnswerIssue(role+' - '+name+' - '+status,body,'jawaban-web');
-  msg.textContent='Form penguji dibuka untuk dikirim sebagai issue. Jika diminta login GitHub, gunakan akun GitHub penguji atau laporkan kembali kepada Nayla.';
-  msg.className='hint';
+  var button=this.querySelector('button[type="submit"]');
+  button.disabled=true;
+  submitEntry({
+    entry_type:'examiner',
+    respondent_name:name,
+    role:role,
+    status:status,
+    positives:good,
+    issues:weak,
+    suggestions:suggestion
+  }).then(function(){
+    setMessage(msg,'Hasil '+role+' berhasil dikirim. Terima kasih sudah menguji website.',false);
+    $('#evaluatorForm').reset();
+  }).catch(function(error){
+    setMessage(msg,'Hasil penguji gagal dikirim: '+error.message,true);
+  }).finally(function(){button.disabled=false});
 });
-if(store.get('bsl_owner_session',null)==='nayla-assiffa-sopyani'){
-  showAdmin();
-}
 
 /* ---------- Efek muncul & menu aktif ---------- */
 var rv=$$('.reveal');
